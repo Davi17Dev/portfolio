@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const z = (ms) => new Promise(r=>setTimeout(r,ms));
+const p = await b.newPage(); await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+p.on('response', r=>{ if(r.status()===404) console.log('404', r.url()); });
+await p.goto('http://localhost:5180/', { waitUntil: 'networkidle2' }); await z(6000);
+await p.screenshot({ path: '../shots/h7-celular.png' });
+await p.evaluate(()=>scrollTo(0, (document.getElementById('abertura').offsetHeight-innerHeight)*0.7/4.6)); await z(2500);
+await p.screenshot({ path: '../shots/h8-celular-frase.png' });
+await b.close();
