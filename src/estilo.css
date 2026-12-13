@@ -1,282 +1,97 @@
 /*
- * Um sistema só para o site inteiro.
- * Interface quase neutra (verde-acinzentado escuro); a cor vem dos bonecos, das partículas e dos projetos.
- * Um acento só: o lima (botões, foco, links e marcas pequenas).
+ * Direção "Câmara escura": editorial escuro, monocromático, um acento só (brasa).
+ * A página de dentro do notebook (Sobre) é clara, cor de papel.
+ * O estilo antigo está em ../site-antigo/src/estilo.css.
  */
 :root {
-  /* fundos e tinta */
-  --g-main: #010201;
-  --g-alt: #070b08;
-  --g-panel: #0c130e;
-  --ink: #eef4f0;
-  --muted: #94a69b;
-  --line: rgba(238, 244, 240, 0.1);
-  --line-strong: rgba(238, 244, 240, 0.22);
-  --action: #a3e635;
-  --action-ink: #0b1404;
-  /* cores das cenas (partículas, versões) */
-  --lima: #a3e635;
-  --claro: #4ade80;
-  --medio: #22c55e;
-  --folha: #15803d;
+  --bg: #0b0b0a;
+  --surf: #161614;
+  --ink: #ece8e1;
+  --muted: #8e8a82;
+  --line: #2b2a27;
+  --acc: #d2552b;
+  --paper: #eeebe4;
+  --paper-ink: #151514;
+  --paper-muted: #6e6a63;
 
-  /* espaço: 4 8 12 16 24 32 48 64 96 128 */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
-  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
-  --gut: 80px;
-  --padt: 120px;
-  --padb: 72px;
-
-  /* tipo */
-  --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
-  --f-text: "Inter", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, monospace;
-  --t-h1: clamp(48px, 6.2vw, 96px);
-  --t-h2: clamp(32px, 3.4vw, 52px);
-  --t-h3: 24px;
-  --t-lead: clamp(18px, 1.4vw, 22px);
-  --t-body: 16px;
-  --t-label: 13px;
-
-  /* cantos (soft) */
-  --r-lg: 20px; --r-md: 12px; --r-sm: 8px; --r-btn: 999px;
-
-  /* movimento */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --m-in: 150ms; --m-out: 120ms; --m-press: 90ms;
-}
-@media (max-width: 640px) {
-  :root { --gut: 24px; --padt: 96px; --padb: 48px; }
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-sans: "Geist", system-ui, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, monospace;
+  --gut: clamp(20px, 3.4vw, 48px);
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--g-main); color: var(--ink); font-family: var(--f-text); font-size: var(--t-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
-body { overflow-x: hidden; }
-button { font: inherit; color: inherit; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
-p { text-wrap: pretty; }
-.mono { font-family: var(--f-mono); }
-.muted { color: var(--muted); }
-.wrap { width: 100%; max-width: calc(1280px + var(--gut) * 2); margin: 0 auto; padding: 0 var(--gut); }
-.rotulo, .eyebrow { font-family: var(--f-mono); font-size: var(--t-label); font-weight: 500; color: var(--muted); }
-.eyebrow { color: var(--action); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.5 var(--f-sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+em { font-style: italic; }
+.mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.kicker { color: var(--acc); margin: 0 0 12px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--bg); }
 
-/* foco: um anel de 2px no acento, 2px fora do controle */
-:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.pular { position: fixed; left: var(--gut); top: 12px; z-index: 50; padding: 10px 14px; background: var(--ink); color: var(--bg); transform: translateY(-200%); }
+.pular:focus { transform: none; }
 
-/* botões: um estilo só (pílula), 44px de altura */
-.btn, .som, .forma {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  min-height: 44px; padding: 0 var(--s-5); border-radius: var(--r-btn); cursor: pointer;
-  font-size: 15px; font-weight: 500; border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
-  transition: transform var(--m-out) var(--ease), background-color var(--m-out) var(--ease), border-color var(--m-out) var(--ease), color var(--m-out) var(--ease);
+/* ---------- navegação (usada no hero e na página de dentro) ---------- */
+.nav { position: absolute; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; padding: 28px var(--gut); }
+.logo { font: 28px/1 var(--f-serif); }
+.menu { display: flex; gap: 14px; color: var(--muted); }
+.menu span { opacity: 0.5; }
+.menu .ativo { color: var(--ink); }
+.btn-borda { border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 12px 16px; }
+.nav-clara { color: var(--paper-ink); }
+.nav-clara .menu { color: var(--paper-muted); }
+.nav-clara .menu .ativo { color: var(--paper-ink); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; }
+.palco { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); opacity: 0; transition: opacity 0.6s; }
+.palco.pronto { opacity: 1; }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tela { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; overflow: hidden; opacity: 0; background: var(--paper); }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.hero-ui { position: absolute; inset: 0; pointer-events: none; }
+.hero-ui a { pointer-events: auto; }
+.hero-nome {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-62%); margin: 0; text-align: center;
+  font: 400 clamp(72px, 12vw, 220px)/0.95 var(--f-serif); letter-spacing: -0.03em;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
 }
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover, .som:hover, .forma:hover { transform: translateY(-1px); background: rgba(238, 244, 240, 0.06); border-color: rgba(238, 244, 240, 0.4); transition-duration: var(--m-in); }
-}
-.btn:active, .som:active, .forma:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
+.hero-sub { position: absolute; left: 0; right: 0; top: calc(50% + clamp(40px, 5vw, 90px)); margin: 0; text-align: center; font-size: clamp(18px, 1.9vw, 28px); opacity: 0; text-shadow: 0 1px 20px rgba(0, 0, 0, 0.6); }
+.hero-portfolio { position: absolute; left: 64vw; bottom: 12vh; width: min(30vw, 420px); opacity: 0; }
+.hero-portfolio-titulo { font: 400 clamp(40px, 5vw, 72px)/1 var(--f-serif); margin: 0 0 20px; }
+.hero-portfolio-texto { color: var(--muted); font-size: 18px; margin: 0; max-width: 26em; }
+.hero-dica { position: absolute; left: var(--gut); bottom: 36px; margin: 0; color: var(--muted); padding-left: 16px; border-left: 1px solid var(--muted); }
+.hero-aviso { position: absolute; right: var(--gut); bottom: 36px; margin: 0; color: var(--acc); }
+.hero-barra { position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: 0 0; }
+.hero-debug { position: absolute; left: 12px; top: 90px; background: #000a; padding: 6px 8px; margin: 0; z-index: 9; }
 
-/* ---------- abertura: a seção é alta e o palco fica preso enquanto o scroll troca as versões ---------- */
-#abertura { height: 820vh; position: relative; }
-.palco { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.canvas { position: absolute; inset: 0; }
+/* ---------- página de dentro (Sobre) ---------- */
+.sobre { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; background: var(--paper); color: var(--paper-ink); }
+.sobre-viewport { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); color: var(--paper-ink); text-align: center; }
+.sobre-nome { margin: 0; padding-top: 13vh; font: 400 clamp(64px, 10.4vw, 160px)/0.95 var(--f-serif); letter-spacing: -0.03em; }
+.sobre-sub { margin: 2vh 0 0; font-size: clamp(18px, 1.8vw, 26px); }
+.sobre-tags { margin: 1.4vh 0 0; color: var(--paper-muted); font-size: 11px; }
+.sobre-foto { position: absolute; left: 50%; transform: translateX(-50%); top: 44vh; width: min(64vw, 920px); height: 70vh; overflow: hidden; background: #d9d4ca; }
+.sobre-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
 
-.some { opacity: 0 !important; pointer-events: none; transform: translateY(8px); }
+/* ---------- próxima etapa (provisória) ---------- */
+.proxima { min-height: 100vh; padding: 20vh var(--gut); background: var(--bg); }
+.proxima-titulo { font: 400 clamp(36px, 4.6vw, 72px)/1.05 var(--f-serif); max-width: 16em; margin: 0 0 24px; }
+.proxima-titulo em { color: var(--acc); }
+.proxima-texto { color: var(--muted); }
 
-/* versões do Davi (canto superior esquerdo) */
-.versoes { position: absolute; z-index: 3; top: var(--s-6); left: var(--s-6); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
-.versoes .rotulo { margin-bottom: var(--s-3); }
-.versoes ol { list-style: none; display: grid; gap: var(--s-2); }
-.versoes li { display: flex; gap: var(--s-3); align-items: center; font-size: 15px; color: var(--muted); opacity: 0.6; transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), color 0.35s var(--ease); }
-.versoes li span { font-family: var(--f-mono); font-size: var(--t-label); color: var(--muted); min-width: 34px; }
-.versoes li.feita { opacity: 0.85; }
-.versoes li.atual { opacity: 1; color: var(--ink); font-weight: 600; transform: translateX(var(--s-3)); }
-.versoes li.atual span { color: var(--action); }
-.versoes li.atual::before { content: ""; width: 6px; flex: none; height: 6px; border-radius: 50%; background: var(--action); margin-left: calc(-1 * var(--s-4)); }
-
-/* etiqueta da versão na tela (canto inferior direito) */
-.etiqueta {
-  position: absolute; z-index: 3; right: var(--s-8); bottom: var(--s-7); text-align: right;
-  display: flex; flex-direction: column; gap: var(--s-1); font-size: 18px; color: var(--ink);
-  animation: entra 0.52s var(--ease-enter) both; transition: opacity 0.5s var(--ease);
-}
-.etiqueta strong { font-family: var(--f-mono); font-size: var(--t-label); font-weight: 500; color: var(--action); }
-.etiqueta small { color: var(--muted); font-size: 14px; max-width: 34ch; margin-left: auto; }
-@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
-
-/* abertura: as informações ficam junto com a galáxia */
-/* card de apresentação da abertura (o nome em partículas fica logo abaixo) */
-.intro {
-  position: absolute; z-index: 3; left: var(--gut); top: 27vh; width: min(400px, 34vw);
-  padding: var(--s-5) var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg);
-  background: rgba(8, 14, 10, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); pointer-events: none;
-}
-.intro .eyebrow { margin-bottom: var(--s-3); }
-.intro-nome { font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 36px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
-.intro-linha { margin-top: var(--s-2); font-family: var(--f-display); font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; color: var(--claro); letter-spacing: -0.01em; }
-.intro-texto { margin-top: var(--s-3); color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 34ch; }
-.intro-dica { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-label); color: var(--muted); }
-.intro-dica::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: var(--s-2); border-radius: 50%; background: var(--action); vertical-align: 1px; }
-
-/* a frase das versões (entre a foto e o 2D): as palavras sobem de dentro de uma máscara */
-.frase { position: absolute; z-index: 3; left: var(--gut); top: 50%; transform: translateY(-50%); max-width: min(620px, 52vw); pointer-events: none; }
-.frase .eyebrow { margin-bottom: var(--s-4); opacity: 0; transition: opacity 0.45s var(--ease-enter); }
-.frase h2 { font-family: var(--f-display); font-size: var(--t-h2); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
-.frase .palavra { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-right: 0.24em; vertical-align: top; }
-.frase .palavra > span { display: inline-block; transform: translateY(110%); transition: transform 0.7s var(--ease-enter); }
-.frase-texto { margin-top: var(--s-5); max-width: 40ch; font-size: var(--t-lead); line-height: 1.45; color: var(--muted); opacity: 0; transform: translateY(10px); transition: opacity 0.5s 0.75s var(--ease-enter), transform 0.5s 0.75s var(--ease-enter); }
-.frase-dica { margin-top: var(--s-6); font-size: var(--t-label); color: var(--action); opacity: 0; transition: opacity 0.5s 1.4s var(--ease-enter); }
-.frase.mostra .eyebrow, .frase.mostra .frase-texto, .frase.mostra .frase-dica { opacity: 1; transform: none; }
-.frase.mostra .palavra > span { transform: none; }
-.frase:not(.mostra) * { transition-delay: 0s !important; transition-duration: 0.25s !important; }
-
-/* apresentação no fim da abertura: as letras sobem de dentro de uma máscara */
-.apresentacao { position: absolute; z-index: 3; left: var(--gut); top: 50%; transform: translateY(-50%); max-width: 46vw; pointer-events: none; }
-.apresentacao .eyebrow { margin-bottom: var(--s-4); opacity: 0; transition: opacity 0.52s var(--ease-enter); }
-.apresentacao h1 { font-size: var(--t-h1); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; overflow: hidden; padding-bottom: 0.06em; }
-.apresentacao h1 span { display: inline-block; opacity: 0; transform: translateY(105%); transition: opacity 0.4s var(--ease-enter), transform 0.7s var(--ease-enter); }
-.apresentacao .lema { margin-top: var(--s-5); max-width: 30ch; font-size: var(--t-lead); font-weight: 500; line-height: 1.45; color: var(--muted); opacity: 0; transform: translateY(12px); transition: opacity 0.52s 0.45s var(--ease-enter), transform 0.52s 0.45s var(--ease-enter); }
-.apresentacao .lema em { font-style: normal; color: var(--ink); }
-.apresentacao.mostra .eyebrow, .apresentacao.mostra .lema { opacity: 1; transform: none; }
-.apresentacao.mostra h1 span { opacity: 1; transform: none; }
-
-.dica-scroll {
-  position: absolute; z-index: 4; bottom: var(--s-6); left: 50%; transform: translateX(-50%);
-  font-family: var(--f-mono); font-size: var(--t-label); color: var(--muted); transition: opacity 0.5s var(--ease); white-space: nowrap;
+/* ---------- celular ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .menu { display: none; }
+  .hero-nome { top: 22%; transform: none; }
+  .hero-sub { top: calc(22% + clamp(150px, 26vw, 220px)); }
+  .hero-portfolio { left: var(--gut); right: var(--gut); top: auto; bottom: 16vh; width: auto; }
+  .sobre-foto { width: calc(100% - 2 * var(--gut)); }
 }
 
-/* caixas: cada boneco tem a sua, no mesmo lugar da cena 3D (cena/layout.js) */
-.caixa { position: absolute; z-index: 2; transform: translate(-50%, -50%); pointer-events: none; }
-.caixa-foto { perspective: 1200px; }
-.caixa-3d { transition: left 0.9s var(--ease-io), top 0.9s var(--ease-io), height 0.9s var(--ease-io); }
-/* o Davi 2D pula de dentro da constelação (no quadro) até o lugar dele */
-.pulo { width: 100%; height: 100%; }
-.pulo.pula { animation: pulaDoQuadro 0.95s cubic-bezier(0.3, 0.6, 0.35, 1) both; }
-@keyframes pulaDoQuadro {
-  0% { transform: translate(var(--dx), var(--dy)) scale(0.62); opacity: 0; }
-  12% { opacity: 1; }
-  55% { transform: translate(calc(var(--dx) * 0.42), calc(var(--dy) * 0.42 - 16vh)) scale(0.9) rotate(-6deg); }
-  82% { transform: translate(0, 0) scale(1.03, 0.95); }
-  100% { transform: none; }
-}
-
-.retrato-tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
-.foto-recorte {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  pointer-events: none; -webkit-user-drag: none; user-select: none;
-}
-.caricatura { position: absolute; inset: 0; pointer-events: none; }
-.caricatura svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
-/* nome da linguagem em cima do logo 3D */
-.rotulo-lingua { display: inline-block; white-space: nowrap; padding: 4px 10px; border-radius: var(--r-btn); background: rgba(8, 14, 10, 0.85); border: 1px solid var(--line-strong); color: var(--ink); font-size: var(--t-label); }
-
-/* balão de fala dos bonecos */
-.balao {
-  position: absolute; z-index: 2; right: 72%; top: 9%; width: max-content; max-width: 240px;
-  background: var(--ink); color: #07110b; font-weight: 600; font-size: 15px; line-height: 1.35;
-  padding: var(--s-3) var(--s-4); border-radius: var(--r-md); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-  transform-origin: 100% 100%;
-}
-.balao::after { content: ""; position: absolute; right: -8px; bottom: 14px; border: 9px solid transparent; border-left-color: var(--ink); border-right: 0; }
-.balao-texto { min-height: 1.35em; display: inline-block; }
-/* o Davi 2D fica à esquerda: o balão abre para a direita */
-.caixa-desenho .balao { right: auto; left: 70%; transform-origin: 0 100%; }
-.caixa-desenho .balao::after { right: auto; left: -8px; border: 9px solid transparent; border-right-color: var(--ink); border-left: 0; }
-/* balão do Lego e do Funko: aparece depois que ele termina de montar */
-.balao-lego { opacity: 0; transform: scale(0.92) translateY(6px); transition: opacity 0.3s var(--ease-enter), transform 0.4s var(--ease-enter); top: 9%; right: 74%; }
-/* no fim o Funko fica do lado do texto: o balão abre para a direita, apontando para ele */
-.balao-lego.balao-direita { right: auto; left: 78%; top: 6%; transform-origin: 0 100%; }
-.balao-lego.balao-direita::after { right: auto; left: -8px; border: 9px solid transparent; border-right-color: var(--ink); border-left: 0; }
-.balao-lego.mostra { opacity: 1; transform: none; }
-
-/* liga/desliga o som */
-.som { position: absolute; z-index: 5; left: var(--s-6); bottom: var(--s-5); font-family: var(--f-mono); font-size: var(--t-label); color: var(--muted); background: rgba(5, 10, 7, 0.7); padding: 0 var(--s-4); }
-
-body.girando { cursor: grabbing; user-select: none; }
-
-/* ---------- projetos: galeria em hélice, anel ou esfera ---------- */
-.projetos { min-height: 100vh; padding: var(--padt) 0 var(--padb); border-top: 1px solid var(--line); background: var(--g-main); overflow: hidden; }
-.projetos-grade { display: grid; grid-template-columns: minmax(280px, 4fr) 8fr; gap: var(--s-7); align-items: center; min-height: calc(100vh - var(--padt) - var(--padb)); }
-.projetos-texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
-.projetos-texto h2 { font-size: var(--t-h2); }
-.formas { display: inline-flex; gap: var(--s-1); padding: var(--s-1); border: 1px solid var(--line); border-radius: var(--r-btn); }
-.forma { border-color: transparent; min-height: 40px; padding: 0 var(--s-4); }
-.forma[aria-checked="true"] { background: var(--ink); color: #07110b; }
-@media (hover: hover) and (pointer: fine) { .forma[aria-checked="true"]:hover { background: var(--ink); } }
-.projeto-atual { display: grid; grid-template-columns: 112px 1fr; gap: var(--s-5); align-items: start; min-height: 196px; }
-.projeto-foto { width: 112px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--g-panel); }
-.projeto-atual h3 { font-size: var(--t-h3); margin: var(--s-2) 0; }
-.projeto-texto { max-width: 38ch; color: var(--muted); }
-.link-projeto { display: inline-flex; align-items: center; min-height: 44px; color: var(--action); font-weight: 600; text-underline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) { .link-projeto:hover { text-decoration: underline; } }
-
-.galeria { position: relative; height: min(76vh, 720px); perspective: 1600px; cursor: grab; touch-action: pan-y; user-select: none; }
-.galeria:active { cursor: grabbing; }
-.galeria-eixo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 0.9s var(--ease-io); }
-/* a hélice sobe na diagonal; o anel fica um pouco de cima; a esfera de frente */
-.galeria--helice .galeria-eixo { transform: rotateZ(-16deg) rotateX(-6deg); }
-.galeria--anel .galeria-eixo { transform: rotateX(-12deg); }
-.galeria--esfera .galeria-eixo { transform: rotateX(-8deg); }
-.galeria-anel { position: absolute; transform-style: preserve-3d; transform: rotateY(var(--giro, 0deg)); }
-.card3d {
-  --w: clamp(76px, 8vw, 128px);
-  position: absolute; left: calc(var(--w) / -2); top: calc(var(--w) * -0.67); width: var(--w); aspect-ratio: 3 / 4;
-  border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; cursor: pointer; padding: 0;
-  background: var(--g-panel);
-  /* de costas fica apagado (--frente vai de -1 a 1) */
-  opacity: calc(0.28 + 0.72 * max(0, var(--frente, 1)));
-  transition: transform 0.9s var(--ease-io), border-color var(--m-out) var(--ease);
-}
-.card3d img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
-.card3d.e-atual { border-color: var(--cor); }
-@media (hover: hover) and (pointer: fine) { .card3d:hover img { transform: scale(1.03); } }
-
-/* ---------- roteiro (temporário, enquanto as próximas cenas não existem) ---------- */
-.roteiro { padding: var(--padt) 0 var(--padb); border-top: 1px solid var(--line); }
-.roteiro h2 { font-size: var(--t-h2); margin: var(--s-3) 0 var(--s-7); }
-.roteiro ol { list-style: none; border-top: 1px solid var(--line); }
-.roteiro li { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--s-5); align-items: center; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
-.roteiro .num { color: var(--muted); font-size: var(--t-label); }
-.roteiro h3 { font-size: 20px; letter-spacing: -0.015em; }
-.roteiro p { color: var(--muted); }
-.status { font-family: var(--f-mono); font-size: var(--t-label); color: var(--muted); white-space: nowrap; }
-.cena-em-andamento .status { color: var(--action); }
-.cena-proxima .status { color: var(--ink); }
-
-/* ---------- telas menores ---------- */
-@media (max-width: 960px) {
-  .projetos-grade { grid-template-columns: 1fr; }
-  .galeria { height: 62vh; }
-  .projeto-atual { min-height: 0; grid-template-columns: 88px 1fr; }
-  .projeto-foto { width: 88px; }
-}
-@media (max-width: 760px) {
-  .versoes { top: var(--s-4); left: var(--s-4); }
-  .versoes li { font-size: 14px; }
-  .etiqueta { display: none; }
-  .apresentacao { left: var(--gut); right: var(--gut); max-width: none; top: auto; bottom: 18vh; transform: none; }
-  .frase { left: var(--gut); right: var(--gut); max-width: none; top: auto; bottom: 9vh; transform: none; }
-  .frase h2 { font-size: 34px; }
-  .roteiro li { grid-template-columns: 40px 1fr; }
-  .roteiro .status { grid-column: 2; }
-  .btn { width: 100%; }
-}
-@media (max-aspect-ratio: 11/10) {
-  .balao, .caixa-desenho .balao { right: auto; left: 62%; top: 2%; max-width: 160px; font-size: 14px; }
-  .balao-lego.balao-direita { left: 56%; top: -2%; max-width: 140px; }
-  .intro { top: auto; bottom: 21vh; left: var(--s-4); right: var(--s-4); width: auto; padding: var(--s-3) var(--s-4); }
-  .intro-nome { font-size: 22px; }
-  .intro-texto, .intro-dica { display: none; }
-  .som { left: var(--s-4); bottom: var(--s-4); }
-}
+/* ---------- movimento reduzido: sem pin, sem zoom, a página de dentro segue o fluxo ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .galeria-eixo, .card3d { transition: none; }
-  .etiqueta { animation: none; }
+  .sobre { margin-top: 0; }
+  .palco, .tela { transition: none; }
 }
