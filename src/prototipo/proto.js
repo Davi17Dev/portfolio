@@ -178,11 +178,13 @@ function desenharFunko(force) {
 }
 seqF.aoCarregar.push(() => desenharFunko(true));
 const caixa = document.querySelector(".funko-caixa");
+// shortcut: decide celular x desktop só ao carregar; girar o aparelho não refaz o caminho do Funko
+const cel = matchMedia("(max-width: 700px)").matches;
 gsap.timeline({ scrollTrigger: { trigger: "#funko", start: "top top", end: "+=320%", pin: true, scrub: 0.5,
   onUpdate: (st) => { funkoP = st.progress; desenharFunko(); } } })
   .fromTo("#balao1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.08 }, 0.12)
   .to("#balao1", { opacity: 0, y: -20, duration: 0.06 }, 0.46)
-  .to(caixa, { left: "18%", top: "60%", width: "min(62vh, 600px)", ease: "power2.inOut", duration: 0.3 }, 0.5)
+  .to(caixa, cel ? { left: "50%", top: "27%", width: "min(62vw, 34vh)", ease: "power2.inOut", duration: 0.3 } : { left: "18%", top: "60%", width: "min(62vh, 600px)", ease: "power2.inOut", duration: 0.3 }, 0.5)
   .to("#projetos", { opacity: 1, duration: 0.12 }, 0.72).from(".proj", { y: 40, opacity: 0, stagger: 0.03, duration: 0.1 }, 0.74)
   .to({}, { duration: 0.1 }, 0.9);
 
@@ -195,7 +197,10 @@ let geo = null, mesaP = 0, mesaUlt = -1;
 function medirMesa() {
   const Wm = innerWidth, Hm = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
   mc.width = Wm * d; mc.height = Hm * d;
-  const s = Math.max(Wm / IW, Hm / IH), ox = (Wm - IW * s) / 2, oy = (Hm - IH * s) / 2;
+  // tela em pé: mostra a cena inteira (900 px do quadro, centrados no PC e no Funko) em vez de cortar as laterais
+  const retrato = Wm < Hm;
+  const s = retrato ? Wm / 900 : Math.max(Wm / IW, Hm / IH);
+  const ox = retrato ? Wm / 2 - 720 * s : (Wm - IW * s) / 2, oy = (Hm - IH * s) / 2;
   const cantos = TELA.map(([x, y]) => [ox + x * s, oy + y * s]);
   const O = [cantos.reduce((a, c) => a + c[0], 0) / 4, cantos.reduce((a, c) => a + c[1], 0) / 4];
   const dd = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);

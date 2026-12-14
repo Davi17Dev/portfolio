@@ -88,3 +88,27 @@ a { color: inherit; text-decoration: none; cursor: none; }
 .tela-conteudo .caligrafia { font-size: clamp(80px, 12vw, 200px); margin: 0; line-height: 1; }
 .tela-texto { font-family: var(--serif); font-size: 26px; color: #c9c4bb; }
 #depois { height: 60vh; display: grid; place-items: center; color: var(--apagado); background: #0b0f15; }
+
+/* celular */
+@media (max-width: 700px) {
+  .topo { padding: 16px 18px; }
+  .marca { font-size: 18px; }
+  .topo-meio { display: none; }
+  .botao-ima { padding: 8px 14px; }
+  .caligrafia#titulo { font-size: 22vw; line-height: 0.95; }
+  #titulo span { display: block; }
+  .variantes { right: auto; left: 50%; translate: -50% 0; bottom: 12px; padding: 6px 8px; gap: 4px; }
+  .variantes a { width: 22px; height: 22px; }
+  .cartao { width: 62vw; }
+  .nome { width: 96vw; }
+  .faixa { font-size: 16vw; }
+  .funko-caixa { width: min(100vw, 60vh); top: 44%; }
+  .balao { left: 20px; right: 20px; top: auto; bottom: 13vh; max-width: none; font-size: 21px; border-radius: 18px; }
+  .projetos { left: 20px; right: 20px; width: auto; top: auto; bottom: 10vh; transform: none; }
+  .veja { font-size: 15vw; margin-bottom: 10px; }
+  .grade { gap: 8px; }
+  .proj span { font-size: 16px; left: 8px; bottom: 6px; }
+  .tela-texto { font-size: 19px; padding: 0 24px; }
+  .tela-conteudo .caligrafia { font-size: 20vw; }
+  .dica { bottom: 64px; }
+}
