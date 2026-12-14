@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react()],
   base: "./",
   server: { port: 5180, strictPort: true },
-  // duas páginas: o site e o protótipo da nova abertura
-  build: { rollupOptions: { input: { index: "index.html", prototipo: "prototipo.html" } } },
+  // duas páginas: a abertura nova e a versão anterior
+  build: { rollupOptions: { input: { index: "index.html", anterior: "versao-anterior.html" } } },
 });

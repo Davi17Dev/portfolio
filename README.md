@@ -24,7 +24,7 @@ O histórico de commits mostra o caminho do projeto:
 
 1. **Primeira versão:** partículas, Davi em 2D, Lego e Funko em 3D em tempo real (código em `src/cena/`).
 2. **Repaginada da abertura:** troca do 3D em tempo real por quadros de vídeo guiados pelo scroll, mais leves e com mais controle visual.
-3. **Protótipo com o Funko animado** (`prototipo.html`): a nova narrativa completa, ainda separada do site principal.
+3. **Nova abertura com o Funko animado:** a narrativa completa, agora na página inicial. A abertura anterior continua em `versao-anterior.html`.
 
 ## Rodar localmente
 
@@ -35,14 +35,14 @@ npm install
 npm run dev
 ```
 
-- Site principal: http://localhost:5180
-- Protótipo: http://localhost:5180/prototipo.html (`?v=1|2|3` troca o fundo, `?f=1|2|3` troca a letra)
+- Site: http://localhost:5180 (`?v=1|2|3` troca o fundo, `?f=1|2|3` troca a letra)
+- Abertura anterior: http://localhost:5180/versao-anterior.html
 
 ## Estrutura
 
 ```
-src/secoes/      abertura atual (Hero) e homografia
-src/prototipo/   protótipo da nova abertura
+src/secoes/      abertura anterior (Hero) e homografia
+src/prototipo/   abertura nova (página inicial)
 src/cena/        primeira versão (Three.js)
 public/proto/    quadros renderizados do Funko e da mesa
 ferramentas/     scripts de captura para conferir o site quadro a quadro

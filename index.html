@@ -3,14 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Davi Antônio Santos · Desenvolvedor Full Stack</title>
-    <meta name="description" content="Portfólio de Davi Antônio Santos, desenvolvedor full stack." />
+    <title>Davi Antônio Santos · Dev Full Stack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Corinthia:wght@400;700&family=Monsieur+La+Doulaise&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="cursor" aria-hidden="true"><span></span></div>
+
+    <aside class="variantes mono" aria-label="Variantes do protótipo">
+      <span>Fundo</span><a data-v="1">1</a><a data-v="2">2</a><a data-v="3">3</a>
+      <span>Letra</span><a data-f="1">1</a><a data-f="2">2</a><a data-f="3">3</a>
+    </aside>
+
+    <header class="topo">
+      <span class="marca">Davi Antônio Santos</span>
+      <span class="mono topo-meio">Dev Full Stack · Web · IoT · 3D</span>
+      <a class="mono botao-ima" href="#mesa">Contato</a>
+    </header>
+
+    <main>
+      <!-- 1. Abertura -->
+      <section id="abertura">
+        <canvas id="fundo" aria-hidden="true"></canvas>
+        <h1 class="caligrafia" id="titulo">Portfólio <span>online</span></h1>
+        <p class="mono dica">Role para baixo</p>
+      </section>
+
+      <!-- 2. O nome desenhado (como a assinatura do site do Lando) -->
+      <section id="assinatura">
+        <div class="ass-palco">
+          <div class="faixa faixa-a" aria-hidden="true"><span>DEV FULL STACK · WEB · IOT · 3D · DEV FULL STACK · WEB · IOT · 3D · </span></div>
+          <div class="faixa faixa-b" aria-hidden="true"><span>Davi Antônio Santos · Davi Antônio Santos · Davi Antônio Santos · </span></div>
+          <figure class="cartao"><img src="./davi.jpg" alt="Foto do Davi" /></figure>
+          <svg class="nome" viewBox="0 0 640 280" aria-label="Davi">
+            <path class="t" d="M150 52 C143 104 128 160 110 214" />
+            <path class="t" d="M86 74 C160 20 306 36 298 128 C292 202 196 232 104 210 C70 202 78 184 112 190" />
+            <path class="t" d="M384 160 C372 136 330 138 320 170 C310 202 342 222 364 196 C374 182 382 160 386 148 C382 182 380 206 400 212 C414 216 420 172 424 150 C432 182 440 206 452 212 C466 196 476 166 488 150" />
+            <path class="t" d="M494 152 C492 178 494 204 506 212 C518 218 530 206 540 192" />
+            <path class="t" d="M494 118 L498 112" />
+            <path class="t risco" d="M70 246 C220 232 430 238 590 222" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- 3. O Funko -->
+      <section id="funko">
+        <div class="funko-palco">
+          <div class="funko-caixa"><canvas id="funkoCanvas" aria-hidden="true"></canvas></div>
+          <div class="balao" id="balao1"><p class="mono kicker">Oi!</p><p>Este é o portfólio do <strong>Davi Antônio Santos</strong>, um dev full stack.</p></div>
+          <div class="projetos" id="projetos">
+            <p class="caligrafia veja">Veja os projetos</p>
+            <div class="grade">
+              <a class="proj"><img src="./projetos/buzz-codex-1.webp" alt="" /><span>Buzz Codex</span></a>
+              <a class="proj"><img src="./projetos/fazenda-1.webp" alt="" /><span>Fazenda</span></a>
+              <a class="proj"><img src="./projetos/catalogo-1.webp" alt="" /><span>Catálogo</span></a>
+              <a class="proj"><img src="./projetos/rpg-1.webp" alt="" /><span>RPG</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. A mesa e o zoom na tela -->
+      <section id="mesa">
+        <div class="mesa-palco">
+          <canvas id="mesaCanvas" aria-hidden="true"></canvas>
+          <div class="tela-pc" id="telaPc">
+            <div class="tela-conteudo">
+              <p class="mono kicker">davi@pc ~ portfolio</p>
+              <p class="caligrafia">Bem-vindo</p>
+              <p class="tela-texto">Aqui começa o resto do site: sobre, stack, projetos e contato.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="depois"><p class="mono">fim do protótipo</p></section>
+    </main>
+    <script type="module" src="/src/prototipo/proto.js"></script>
   </body>
 </html>
