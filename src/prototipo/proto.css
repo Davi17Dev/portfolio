@@ -7,8 +7,10 @@
   --serif: "Instrument Serif", serif;
   --mono: "Geist Mono", monospace;
 }
-body[data-f="2"] { --script: "Corinthia", cursive; }
-body[data-f="3"] { --script: "Monsieur La Doulaise", cursive; }
+/* letra do "Portfólio online": fontes grátis no estilo bubble (parecidas com a Dirty Weather) */
+:root { --titulo: "Modak", sans-serif; }
+body[data-f="2"] { --titulo: "Titan One", sans-serif; }
+body[data-f="3"] { --titulo: "Chewy", sans-serif; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: "Geist", sans-serif; }
@@ -19,10 +21,12 @@ a { color: inherit; text-decoration: none; cursor: none; }
 .kicker { color: var(--acento); margin: 0 0 8px; }
 
 /* cursor */
-#cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; }
-#cursor span { display: block; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff;
-  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1); }
-#cursor.grande span { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+#cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; }
+/* ponto verde-limão sem inverter as cores; sobre links vira um anel vazado que não cobre o conteúdo */
+#cursor span { display: block; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #d9fd19;
+  border: 1.5px solid transparent; box-shadow: 0 0 0 1px #0006;
+  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1), background-color .25s, border-color .25s; }
+#cursor.grande span { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: transparent; border-color: #d9fd19; }
 @media (hover: none) { body, a { cursor: auto; } #cursor { display: none; } }
 
 /* seletor de variantes (só do protótipo) */
@@ -41,7 +45,7 @@ a { color: inherit; text-decoration: none; cursor: none; }
 /* 1. abertura */
 #abertura { position: relative; height: 100vh; display: grid; place-items: center; overflow: hidden; }
 #fundo { position: absolute; inset: 0; width: 100%; height: 100%; }
-.caligrafia#titulo { position: relative; margin: 0; font-size: clamp(64px, 11vw, 190px); line-height: 1; text-align: center;
+.caligrafia#titulo { position: relative; margin: 0; font-family: var(--titulo); font-size: clamp(56px, 8.5vw, 150px); line-height: 1; letter-spacing: 0.01em; text-align: center;
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #fff 0%, var(--tinta) 18%, #b9b3aa 55%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .4s cubic-bezier(.2,.8,.2,1);
@@ -58,7 +62,7 @@ a { color: inherit; text-decoration: none; cursor: none; }
 .cartao { position: relative; z-index: 2; margin: 0; width: min(30vw, 380px); aspect-ratio: 4/5; overflow: hidden; border-radius: 6px; filter: grayscale(1) contrast(1.05); }
 .cartao img { width: 100%; height: 100%; object-fit: cover; }
 .nome { position: absolute; z-index: 3; width: min(70vw, 900px); left: 50%; top: 50%; transform: translate(-50%, -46%); overflow: visible; }
-.nome .t { fill: none; stroke: var(--acento); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 12px #8fd3ff66); }
+.nome .t { fill: none; stroke: #d9fd19; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 12px #d9fd1966); }
 .nome .risco { stroke-width: 5; }
 
 /* 3. funko */
@@ -72,6 +76,9 @@ a { color: inherit; text-decoration: none; cursor: none; }
 .balao strong { font-weight: 400; color: var(--acento); }
 .projetos { position: absolute; right: 6vw; top: 50%; width: min(52vw, 760px, calc(112vh - 270px)); transform: translateY(-50%); opacity: 0; }
 .veja { font-size: clamp(56px, 6vw, 96px); margin: 0 0 16px; line-height: 1; }
+/* tela sem largura para o Funko ao lado: projetos embaixo, Funko em cima (o JS mede e posiciona) */
+.projetos.empilhado { left: 20px; right: 20px; top: auto; bottom: 64px; width: auto; max-width: 560px; margin: 0 auto; transform: none; }
+.projetos.empilhado .veja { font-size: min(15vw, 72px); margin-bottom: 10px; }
 .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .proj { display: block; }
 /* banners são 4:3: o cartão segue a mesma proporção para não cortar o texto deles */
@@ -88,7 +95,7 @@ a { color: inherit; text-decoration: none; cursor: none; }
 .tela-pc { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; opacity: 0;
   background: radial-gradient(circle at 30% 20%, #1a2a3a, #0b0f15 70%); display: grid; place-items: center; }
 .tela-conteudo { text-align: center; }
-.tela-conteudo .caligrafia { font-size: clamp(80px, 12vw, 200px); margin: 0; line-height: 1; }
+.tela-conteudo .caligrafia { font-family: var(--titulo); font-size: clamp(56px, 9vw, 160px); margin: 0; line-height: 1; letter-spacing: 0.01em; }
 .tela-texto { font-family: var(--serif); font-size: 26px; color: #c9c4bb; }
 #depois { height: 60vh; display: grid; place-items: center; color: var(--apagado); background: #0b0f15; }
 
@@ -98,7 +105,7 @@ a { color: inherit; text-decoration: none; cursor: none; }
   .marca { font-size: 18px; }
   .topo-meio { display: none; }
   .botao-ima { padding: 8px 14px; }
-  .caligrafia#titulo { font-size: 22vw; line-height: 0.95; }
+  .caligrafia#titulo { font-size: 17vw; line-height: 0.95; }
   #titulo span { display: block; }
   .variantes { right: auto; left: 50%; translate: -50% 0; bottom: 12px; padding: 6px 8px; gap: 4px; }
   .variantes a { width: 22px; height: 22px; }
@@ -107,12 +114,10 @@ a { color: inherit; text-decoration: none; cursor: none; }
   .faixa { font-size: 16vw; }
   .funko-caixa { width: min(100vw, 60vh); top: 44%; }
   .balao { left: 20px; right: 20px; top: auto; bottom: 13vh; max-width: none; font-size: 21px; border-radius: 18px; }
-  .projetos { left: 20px; right: 20px; width: auto; top: auto; bottom: 10vh; transform: none; }
-  .veja { font-size: 15vw; margin-bottom: 10px; }
   .grade { gap: 8px; }
   .proj span { font-size: 16px; margin-top: 5px; flex-direction: column; gap: 2px; }
   .proj small { font-size: 8px; }
   .tela-texto { font-size: 19px; padding: 0 24px; }
-  .tela-conteudo .caligrafia { font-size: 20vw; }
+  .tela-conteudo .caligrafia { font-size: 17vw; }
   .dica { bottom: 64px; }
 }

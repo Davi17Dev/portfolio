@@ -178,13 +178,29 @@ function desenharFunko(force) {
 }
 seqF.aoCarregar.push(() => desenharFunko(true));
 const caixa = document.querySelector(".funko-caixa");
-// shortcut: decide celular x desktop só ao carregar; girar o aparelho não refaz o caminho do Funko
-const cel = matchMedia("(max-width: 700px)").matches;
-gsap.timeline({ scrollTrigger: { trigger: "#funko", start: "top top", end: "+=320%", pin: true, scrub: 0.5,
+// Onde o Funko termina: mede os projetos já posicionados e usa o espaço que sobra,
+// ao lado deles (tela larga) ou em cima (tela estreita), para nunca ficar por baixo dos banners.
+const projetos = document.getElementById("projetos");
+const alvo = { left: 0, top: 0, width: 0 };
+function medirFinal() {
+  const W = innerWidth, H = innerHeight;
+  projetos.classList.remove("empilhado");
+  const livre = projetos.offsetLeft - 24; // espaço à esquerda dos projetos
+  if (livre >= 320) {
+    Object.assign(alvo, { left: livre / 2 + 12, top: H * 0.55, width: Math.min(H * 0.62, 600, livre * 0.95) });
+  } else {
+    projetos.classList.add("empilhado");
+    const S = Math.max(90, Math.min(W * 0.6, projetos.offsetTop - 72)); // entre o topo (64px) e os projetos
+    Object.assign(alvo, { left: W / 2, top: 64 + S / 2, width: S });
+  }
+}
+medirFinal();
+ScrollTrigger.addEventListener("refreshInit", medirFinal);
+gsap.timeline({ scrollTrigger: { trigger: "#funko", start: "top top", end: "+=320%", pin: true, scrub: 0.5, invalidateOnRefresh: true,
   onUpdate: (st) => { funkoP = st.progress; desenharFunko(); } } })
   .fromTo("#balao1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.08 }, 0.12)
   .to("#balao1", { opacity: 0, y: -20, duration: 0.06 }, 0.46)
-  .to(caixa, cel ? { left: "50%", top: "27%", width: "min(62vw, 34vh)", ease: "power2.inOut", duration: 0.3 } : { left: "18%", top: "60%", width: "min(62vh, 600px)", ease: "power2.inOut", duration: 0.3 }, 0.5)
+  .to(caixa, { left: () => alvo.left, top: () => alvo.top, width: () => alvo.width, ease: "power2.inOut", duration: 0.3 }, 0.5)
   .to("#projetos", { opacity: 1, duration: 0.12 }, 0.72).from(".proj", { y: 40, opacity: 0, stagger: 0.03, duration: 0.1 }, 0.74)
   .to({}, { duration: 0.1 }, 0.9);
 
