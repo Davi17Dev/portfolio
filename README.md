@@ -30,9 +30,10 @@ cada rolagem avança uma cena, e o personagem é o próprio Davi, modelado, pint
       <br><a href="https://github.com/Davi17Dev/catalogo">Davi17Dev/catalogo</a>
     </td>
     <td width="50%" valign="top">
-      <img src="public/projetos/banner-rpg.webp" alt="Banner do RPG O Pântano dos Afogados">
+      <a href="https://vigilarpg.netlify.app"><img src="public/projetos/banner-rpg.webp" alt="Banner do RPG O Pântano dos Afogados"></a>
       <h3>RPG · O Pântano dos Afogados</h3>
-      Mesa particular de RPG: login, seleção de personagens com trava, fichas automatizadas, rolador de dados com iniciativa e trilha sonora.
+      Mesa particular de RPG: site dos jogadores, painel do mestre e tela da TV em tempo real, com seleção de personagens com trava, fichas, iniciativa e trilha sonora.
+      <br><a href="https://vigilarpg.netlify.app">vigilarpg.netlify.app</a> · <a href="https://github.com/Davi17Dev/vigilarpg">Davi17Dev/vigilarpg</a>
     </td>
   </tr>
 </table>
