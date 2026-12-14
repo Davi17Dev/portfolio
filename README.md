@@ -24,10 +24,10 @@ cada rolagem avança uma cena, e o personagem é o próprio Davi, modelado, pint
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Davi17Dev/catalogo"><img src="public/projetos/banner-catalogo.webp" alt="Banner do catálogo online da consultora"></a>
+      <a href="https://davi17dev.github.io/catalogo/"><img src="public/projetos/banner-catalogo.webp" alt="Banner do catálogo online da consultora"></a>
       <h3>Catálogo</h3>
       Catálogo online para clientes montarem o carrinho e enviarem o pedido à consultora pelo WhatsApp.
-      <br><a href="https://github.com/Davi17Dev/catalogo">Davi17Dev/catalogo</a>
+      <br><a href="https://davi17dev.github.io/catalogo/">davi17dev.github.io/catalogo</a> · <a href="https://github.com/Davi17Dev/catalogo">Davi17Dev/catalogo</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://vigilarpg.netlify.app"><img src="public/projetos/banner-rpg.webp" alt="Banner do RPG O Pântano dos Afogados"></a>
