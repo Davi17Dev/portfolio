@@ -3,6 +3,40 @@
 Portfólio pessoal de um dev full stack (Web, IoT e 3D). É um site de uma página contado pelo scroll:
 cada rolagem avança uma cena, e o personagem é o próprio Davi, modelado, pintado e animado em 3D.
 
+**No ar:** https://portfolio-nine-teal-99nlh7904q.vercel.app
+
+## Projetos
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://buzzcodex.com.br"><img src="public/projetos/banner-buzz-codex.webp" alt="Banner da Buzz Codex"></a>
+      <h3>Buzz Codex</h3>
+      Agência digital web: sites modernos, responsivos e estratégicos para marcas e negócios.
+      <br><a href="https://buzzcodex.com.br">buzzcodex.com.br</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Davi17Dev/marketplace-rural-tcc"><img src="public/projetos/banner-marketplace-rural.webp" alt="Banner do MarketPlace Rural"></a>
+      <h3>Marketplace Rural <sub>um projeto Buzz Codex</sub></h3>
+      TCC SESI/SENAI: conecta produtores rurais a compradores, com gestão da fazenda, back-end PHP/MySQL e IoT com ESP32.
+      <br><a href="https://github.com/Davi17Dev/marketplace-rural-tcc">Davi17Dev/marketplace-rural-tcc</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Davi17Dev/catalogo"><img src="public/projetos/banner-catalogo.webp" alt="Banner do catálogo online da consultora"></a>
+      <h3>Catálogo</h3>
+      Catálogo online para clientes montarem o carrinho e enviarem o pedido à consultora pelo WhatsApp.
+      <br><a href="https://github.com/Davi17Dev/catalogo">Davi17Dev/catalogo</a>
+    </td>
+    <td width="50%" valign="top">
+      <img src="public/projetos/banner-rpg.webp" alt="Banner do RPG O Pântano dos Afogados">
+      <h3>RPG · O Pântano dos Afogados</h3>
+      Mesa particular de RPG: login, seleção de personagens com trava, fichas automatizadas, rolador de dados com iniciativa e trilha sonora.
+    </td>
+  </tr>
+</table>
+
 ## O que tem aqui
 
 | Cena | Como foi feita |
