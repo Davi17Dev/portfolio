@@ -10,9 +10,11 @@
   --muted: #8e8a82;
   --line: #2b2a27;
   --acc: #d2552b;
-  --paper: #eeebe4;
-  --paper-ink: #151514;
-  --paper-muted: #6e6a63;
+  /* dentro do notebook, 60-30-10: branco visto (fundo), preto canaleta (texto e blocos), verde volt (destaques) */
+  --paper: #f5f5f2;
+  --paper-ink: #141414;
+  --paper-muted: #6b6b6b;
+  --paper-acc: #a3e635; /* o mesmo lima de cena/paleta.js; só como fundo, nunca como texto sobre o branco (contraste baixo) */
 
   --f-serif: "Instrument Serif", Georgia, serif;
   --f-sans: "Geist", system-ui, sans-serif;
@@ -42,6 +44,7 @@ em { font-style: italic; }
 .nav-clara { color: var(--paper-ink); }
 .nav-clara .menu { color: var(--paper-muted); }
 .nav-clara .menu .ativo { color: var(--paper-ink); }
+.nav-clara .btn-borda { background: var(--paper-acc); border-color: var(--paper-acc); color: var(--paper-ink); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; }

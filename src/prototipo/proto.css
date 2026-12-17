@@ -6,6 +6,12 @@
   --script: "Pinyon Script", cursive;
   --serif: "Instrument Serif", serif;
   --mono: "Geist Mono", monospace;
+  /* dentro da tela do PC, 60-30-10: branco visto (fundo), preto canaleta (texto e blocos), verde volt (destaques).
+     O volt tem contraste baixo no branco: só como fundo, com texto preto por cima. */
+  --dentro-fundo: #f5f5f2;
+  --dentro-tinta: #141414;
+  --dentro-apagado: #6b6b6b;
+  --volt: #d9fd19; /* o mesmo verde do cursor e da assinatura */
 }
 /* letra do "Portfólio online": fontes grátis no estilo bubble (parecidas com a Dirty Weather) */
 :root { --titulo: "Modak", sans-serif; }
@@ -89,15 +95,11 @@ a { color: inherit; text-decoration: none; cursor: none; }
 .proj:hover img { transform: scale(1.04); filter: none; }
 
 /* 4. mesa */
-#mesa { position: relative; height: 100vh; }
-.mesa-palco { position: relative; height: 100vh; overflow: hidden; }
+#mesa { position: relative; z-index: 2; height: 100vh; }
+.mesa-palco { position: relative; height: 100vh; overflow: hidden; background: var(--fundo); }
 #mesaCanvas { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 0; }
-.tela-pc { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; opacity: 0;
-  background: radial-gradient(circle at 30% 20%, #1a2a3a, #0b0f15 70%); display: grid; place-items: center; }
-.tela-conteudo { text-align: center; }
-.tela-conteudo .caligrafia { font-family: var(--titulo); font-size: clamp(56px, 9vw, 160px); margin: 0; line-height: 1; letter-spacing: 0.01em; }
-.tela-texto { font-family: var(--serif); font-size: 26px; color: #c9c4bb; }
-#depois { height: 60vh; display: grid; place-items: center; color: var(--apagado); background: #0b0f15; }
+.tela-pc { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; transform-origin: 0 0; opacity: 0;
+  background: var(--dentro-fundo); color: var(--dentro-tinta); display: grid; place-items: center; }
 
 /* celular */
 @media (max-width: 700px) {
@@ -117,7 +119,12 @@ a { color: inherit; text-decoration: none; cursor: none; }
   .grade { gap: 8px; }
   .proj span { font-size: 16px; margin-top: 5px; flex-direction: column; gap: 2px; }
   .proj small { font-size: 8px; }
-  .tela-texto { font-size: 19px; padding: 0 24px; }
-  .tela-conteudo .caligrafia { font-size: 17vw; }
   .dica { bottom: 64px; }
 }
+
+/* 5. dentro do PC: a página Sobre (modelo Elias). A tela mostra uma cópia parada durante o zoom; no fim do pin
+   a mesa some e fica a página de verdade, que está por baixo no mesmo lugar (margem de -100vh). */
+.tela-sobre { position: absolute; inset: 0; overflow: hidden; }
+#sobre { position: relative; z-index: 0; margin-top: -100vh; background: var(--dentro-fundo); }
+body.dentro .topo { opacity: 0; pointer-events: none; }
+.topo { transition: opacity .3s; }

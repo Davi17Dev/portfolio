@@ -6,17 +6,14 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { matrix3d } from "../secoes/homografia.js";
+import { montarSobre } from "./sobre.jsx";
+import "../tailwind.css"; // só as classes utilitárias (sem reset); o proto.css vem depois e sempre ganha
 import "./proto.css";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 const q = new URLSearchParams(location.search);
 const V = q.get("v") || "1", F = q.get("f") || "1";
 document.body.dataset.v = V; document.body.dataset.f = F;
-document.querySelectorAll(".variantes a").forEach((a) => {
-  const k = a.dataset.v ? "v" : "f", val = a.dataset.v || a.dataset.f;
-  if ((k === "v" ? V : F) === val) a.classList.add("ativo");
-  const u = new URLSearchParams(location.search); u.set(k, val); a.href = "?" + u.toString();
-});
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // rolagem suave
@@ -211,7 +208,7 @@ const IW = 1600, IH = 900;
 const TELA = [[340.3, 141.0], [1074.0, 222.7], [358.1, 813.3], [1067.6, 631.1]]; // cantos da tela no último quadro (sup-esq, sup-dir, inf-esq, inf-dir)
 let geo = null, mesaP = 0, mesaUlt = -1;
 function medirMesa() {
-  const Wm = innerWidth, Hm = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+  const Wm = document.documentElement.clientWidth, Hm = innerHeight, d = Math.min(devicePixelRatio || 1, 2); // sem a barra de rolagem, como a página Sobre
   mc.width = Wm * d; mc.height = Hm * d;
   // tela em pé: mostra a cena inteira (900 px do quadro, centrados no PC e no Funko) em vez de cortar as laterais
   const retrato = Wm < Hm;
@@ -236,8 +233,14 @@ function renderMesa() {
   const presos = geo.cantos.map(([x, y], k) => [lerp(geo.O[0] + (x - geo.O[0]) * z, geo.cheia[k][0], f), lerp(geo.O[1] + (y - geo.O[1]) * z, geo.cheia[k][1], f)]);
   telaPc.style.transform = matrix3d(geo.cheia, presos);
   telaPc.style.opacity = faixa(mesaP, 0.6, 0.66);
+  document.body.classList.toggle("dentro", mesaP > 0.9); // a página de dentro tem o próprio menu
 }
 seqM.aoCarregar.push(() => { mesaUlt = -1; renderMesa(); });
 medirMesa(); addEventListener("resize", () => { medirMesa(); renderMesa(); });
 ScrollTrigger.create({ trigger: "#mesa", start: "top top", end: "+=360%", pin: true, scrub: true,
-  onUpdate: (st) => { mesaP = st.progress; renderMesa(); }, onRefresh: () => { medirMesa(); renderMesa(); } });
+  onUpdate: (st) => { mesaP = st.progress; renderMesa(); }, onRefresh: () => { medirMesa(); renderMesa(); },
+  // no fim do zoom a mesa some e aparece a página Sobre de verdade, que estava por baixo no mesmo lugar
+  onLeave: () => { document.querySelector(".mesa-palco").style.visibility = "hidden"; }, onEnterBack: () => { document.querySelector(".mesa-palco").style.visibility = ""; } });
+
+// ---------- 5. dentro do PC: a página Sobre ----------
+montarSobre(document.getElementById("telaSobre"), document.getElementById("sobrePagina"));

@@ -1,0 +1,6 @@
+/* Tailwind só com as classes utilitárias, para os componentes do 21st.dev.
+   Sem o preflight (o "reset" do Tailwind), para não mudar o resto do site, que é CSS puro.
+   Em camadas, o estilo.css (fora de camada) sempre ganha de uma classe do Tailwind. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

@@ -1,0 +1,63 @@
+/* Minha história: fundo preto canaleta, texto branco visto, destaque em verde volt */
+#historia { background: #141414; } /* sem fresta clara entre o fim do degradê e a linha do tempo */
+/* começa por cima do fim do degradê (-100vh): quando o preto termina de subir, a camada do título já está presa no topo */
+.hist { position: relative; z-index: 1; margin-top: -100vh; color: #f5f5f2; }
+
+/* camada parada: fica presa na tela durante toda a história */
+.hist-fixo { position: sticky; top: 0; height: 100vh; z-index: 2; pointer-events: none; }
+.hist-veu { position: absolute; inset: 0 0 auto; height: 34vh; background: linear-gradient(#141414 62%, rgba(20, 20, 20, 0)); }
+.hist-titulo {
+  position: absolute; left: 50%; top: 50%; margin: 0; transform-origin: 0 0; visibility: hidden;
+  width: max-content; white-space: nowrap;
+  font: 900 17vw/0.86 Inter, sans-serif; letter-spacing: -0.05em; text-transform: uppercase;
+}
+.hist-palavra { display: block; }
+.hist-letra { display: inline-block; }
+
+/* a linha do tempo rola por baixo da camada parada; o espaço no topo é o tempo do título aparecer e encolher */
+.hist-corpo { position: relative; z-index: 1; margin-top: -100vh; padding: 380vh 0 35vh; /* 250% do título + 1 tela até a primeira etapa entrar */ }
+.hist-linha {
+  position: relative; margin: 0 auto; padding: 0 5vw; max-width: 1240px; list-style: none;
+  display: flex; flex-direction: column; gap: 24vh; box-sizing: border-box;
+}
+.hist-linha::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(245, 245, 242, .3);
+  transform-origin: top; transform: scaleY(var(--traco, 0)); }
+
+.hist-etapa { --vao: 6vw; position: relative; width: calc(50% - var(--vao)); display: flex; flex-direction: column; gap: 18px; }
+.hist-etapa.esq { align-self: flex-start; align-items: flex-end; text-align: right; }
+.hist-etapa.dir { align-self: flex-end; }
+.hist-etapa.meio { align-self: center; align-items: center; text-align: center; width: auto; max-width: 640px;
+  padding: 28px 32px 8px; background: #141414; } /* o fundo esconde a linha atrás do fim */
+
+/* a bolinha verde fica em cima da linha */
+.hist-etapa::before { content: ""; position: absolute; top: 2px; width: 15px; height: 15px; border-radius: 50%; background: #d9fd19; }
+.hist-etapa.esq::before { right: calc(-1 * var(--vao) - 7px); }
+.hist-etapa.dir::before { left: calc(-1 * var(--vao) - 8px); }
+.hist-etapa.meio::before { left: calc(50% - 7px); top: -8px; }
+
+.hist-num { font: 400 12px/19px "IBM Plex Mono", monospace; color: rgba(245, 245, 242, .55); }
+.hist-antes { margin: 0; max-width: 30ch; font: 500 clamp(18px, 1.6vw, 24px)/1.35 Figtree, sans-serif; }
+.hist-depois { margin: 0; max-width: 24ch; font: 900 clamp(24px, 2.8vw, 42px)/1.05 Inter, sans-serif; letter-spacing: -0.03em; color: #d9fd19; }
+
+.hist-fotos { display: flex; flex-wrap: wrap; gap: 14px; } /* duas fotos largas que não cabem lado a lado vão uma embaixo da outra */
+.hist-fotos img, .hist-falta { display: block; height: clamp(170px, 30vh, 320px); width: auto; max-width: 100%; object-fit: cover; border-radius: 6px; }
+.hist-etapa.meio .hist-fotos img { height: clamp(300px, 58vh, 560px); }
+.hist-falta {
+  aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 12px; text-align: center; box-sizing: border-box;
+  border: 1.5px dashed rgba(245, 245, 242, .35); color: rgba(245, 245, 242, .6); font: 400 12px "IBM Plex Mono", monospace;
+}
+.hist-mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(100%, 460px); }
+.hist-mosaico img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; }
+
+/* celular: a linha vai para a esquerda e todas as etapas ficam do lado direito dela */
+@media (max-width: 800px) {
+  .hist-titulo { font-size: 20vw; } /* no celular ocupa quase toda a largura */
+  .hist-linha::before { left: 5vw; }
+  .hist-etapa.esq, .hist-etapa.dir, .hist-etapa.meio { --vao: 0px; width: auto; align-self: stretch; align-items: flex-start; text-align: left;
+    margin-left: 32px; padding: 0; background: none; }
+  .hist-etapa.esq::before, .hist-etapa.dir::before, .hist-etapa.meio::before { left: -39px; right: auto; top: 2px; }
+  .hist-fotos img, .hist-falta { height: clamp(140px, 24vh, 240px); }
+  .hist-etapa.meio .hist-fotos img { height: clamp(280px, 50vh, 460px); }
+  .hist-linha { gap: 16vh; }
+  .hist-fotos { flex-wrap: wrap; } /* as duas fotos de criança não cabem lado a lado */
+}

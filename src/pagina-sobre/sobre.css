@@ -1,0 +1,75 @@
+/* Ajustes da página Sobre sobre o componente Elias.
+   Paleta 60-30-10: branco visto, preto canaleta, verde volt. O volt é claro demais para texto no branco,
+   então tudo que era texto em cor de destaque vira preto; o volt fica nos fundos (botões, selo, cursor). */
+
+.ea-hero :not(.ea-splash *).text-ea-accent { color: var(--color-ea-ink); }
+.ea-hero .ea-ink-first { color: var(--color-ea-ink); }
+.ea-hero .ea-nav-link[aria-current='page']::before { background: var(--color-ea-accent); box-shadow: 0 0 0 1px var(--color-ea-ink); }
+.ea-hero .ea-cta-mark { color: var(--color-ea-ink); }
+.ea-hero .ea-letter-stamp { border-color: var(--color-ea-ink); color: var(--color-ea-ink); }
+.ea-hero .ea-letter-stamp.is-pressed { background: var(--color-ea-accent); color: var(--color-ea-ink); }
+.ea-hero .ea-postmark { border-color: var(--color-ea-ink); color: var(--color-ea-ink); }
+.ea-hero .ea-book-page-chapter { color: var(--color-ea-ink); }
+.ea-hero .ea-wax-seal { background: radial-gradient(circle at 35% 30%, #ecff7a, var(--color-ea-accent) 55%, #a8c400); color: var(--color-ea-ink); }
+.ea-hero .ea-letter-caret { background: var(--color-ea-ink); }
+/* cursor: ponto volt com contorno preto, para aparecer no branco */
+.ea-hero .ring-ea-page { --tw-ring-color: var(--color-ea-ink); }
+.ea-hero .bg-ea-accent.text-ea-page { color: var(--color-ea-ink); }
+.ea-hero .border-ea-accent { border-color: var(--color-ea-ink); }
+
+/* ANTONIO tem 7 letras (MONROE tinha 6): fonte menor para ocupar a mesma largura (1008 unidades) */
+.ea-hero .ea-name-last { font-size: 19cqw; }
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .ea-hero .ea-name-last { font-size: calc(203 * var(--ea-u)); }
+  /* a linha de base do ANTONIO sobe junto com a fonte menor (0,727 em de altura das maiúsculas) */
+  .ea-hero .ea-canvas { --ea-last-base: calc(var(--ea-last-top) + 148 * var(--ea-u)); }
+}
+
+/* O Tailwind entra sem o reset (preflight); o componente conta com ele. Este é o mínimo que ele precisa,
+   na camada base, para nunca ganhar das classes utilitárias nem do CSS do componente. */
+@layer base {
+  .ea-hero *, .ea-hero ::before, .ea-hero ::after { box-sizing: border-box; border: 0 solid; }
+  .ea-hero :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+  .ea-hero :where(p, h1, figure, hr) { margin: 0; }
+  .ea-hero :where(a) { color: inherit; text-decoration: inherit; }
+  .ea-hero :where(button) { font: inherit; color: inherit; background: none; padding: 0; }
+  .ea-hero :where(img, svg) { display: block; }
+}
+
+/* revisão de contraste: lombada dos livros, foco do teclado e ponto de "Disponível" */
+.ea-hero .ea-book-spine > span { color: var(--color-ea-ink); }
+.ea-hero .ea-cta:focus-visible { outline-color: var(--color-ea-ink); }
+.ea-hero .ea-nav-status-dot { box-shadow: 0 0 0 1px var(--color-ea-ink); }
+
+/* Davi no meio da tela (o original deixava o retrato à direita, encostado no MONROE).
+   left/right 0 + margin auto centraliza a imagem pela largura que ela tem; o papel embaixo dela também. */
+.ea-hero .ea-portrait { left: 0; right: 0; margin-inline: auto; }
+.ea-hero .ea-figure::after { margin-inline: auto; }
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  /* a carta começa depois do retrato: mesma conta do original, com a proporção desta foto (509 × 679) */
+  .ea-hero .ea-canvas { --ea-portrait-left: calc(50cqw - var(--ea-portrait-h) * 509 / 679 / 2); }
+  .ea-hero .ea-pad-inner {
+    padding-left: max(120 * var(--ea-u), var(--ea-portrait-left) + var(--ea-portrait-h) * 509 / 679 - 620 * var(--ea-u) + 14px + 24 * var(--ea-u));
+  }
+}
+
+/* Com o Davi no meio, a cabeça cai em cima do meio do ANTONIO: a foto desce até o cabelo cobrir só a metade de
+   baixo das letras, para o nome continuar legível. O moletom continua até a borda de baixo. */
+.ea-hero .ea-portrait { top: 29cqw; height: calc(100% - 29cqw); }
+.ea-hero .ea-figure::after { height: 76cqw; }
+@media (min-width: 640px) { .ea-hero .ea-figure::after { height: 64cqw; } }
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .ea-hero .ea-portrait { top: calc(100% - var(--ea-portrait-h) + 185 * var(--ea-u)); height: var(--ea-portrait-h); }
+}
+
+/* o "papel" atrás da foto no celular tinha um tom creme; fica no mesmo branco da página */
+.ea-hero .ea-figure::after { background: var(--color-ea-page); }
+
+/* sem o texto de apresentação ("Dev full stack apaixonado por tecnologia"): a história conta isso logo abaixo */
+.ea-hero .ea-intro { display: none; }
+
+/* a foto só vai apagando ao rolar para a Minha história (--giro-op vem do Historia.jsx; a cópia do PC fica parada) */
+
+.ea-hero .ea-portrait { opacity: var(--giro-op, 1); }
+/* o topo agora diz o que o Davi faz, num tamanho de rótulo e não de logo */
+.ea-hero .ea-nav-logo { font-size: 18px; white-space: nowrap; letter-spacing: -0.02em; }

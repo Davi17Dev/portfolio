@@ -6,15 +6,10 @@
     <title>Davi Antônio Santos · Dev Full Stack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Titan+One&family=Chewy&family=Modak&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Titan+One&family=Chewy&family=Modak&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Inter:wght@900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="cursor" aria-hidden="true"><span></span></div>
-
-    <aside class="variantes mono" aria-label="Variantes do protótipo">
-      <span>Fundo</span><a data-v="1">1</a><a data-v="2">2</a><a data-v="3">3</a>
-      <span>Letra</span><a data-f="1">1</a><a data-f="2">2</a><a data-f="3">3</a>
-    </aside>
 
     <header class="topo">
       <span class="marca">Davi Antônio Santos</span>
@@ -69,16 +64,13 @@
         <div class="mesa-palco">
           <canvas id="mesaCanvas" aria-hidden="true"></canvas>
           <div class="tela-pc" id="telaPc">
-            <div class="tela-conteudo">
-              <p class="mono kicker">davi@pc ~ portfolio</p>
-              <p class="caligrafia">Bem-vindo</p>
-              <p class="tela-texto">Aqui começa o resto do site: sobre, stack, projetos e contato.</p>
-            </div>
+            <div class="tela-sobre" id="telaSobre" aria-hidden="true" inert></div>
           </div>
         </div>
       </section>
 
-      <section id="depois"><p class="mono">fim do protótipo</p></section>
+      <!-- 5. Dentro do PC: a página Sobre (modelo Elias) -->
+      <section id="sobre" aria-label="Sobre"><div id="sobrePagina"></div></section>
     </main>
     <script type="module" src="/src/prototipo/proto.js"></script>
   </body>
