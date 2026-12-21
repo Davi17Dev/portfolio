@@ -1,0 +1,29 @@
+/* Stacks: começa no preto canaleta (igual ao fim da Minha história) e vira branco visto quando a luz acende */
+#stacks { position: relative; height: 100vh; min-height: 620px; overflow: hidden; background: #141414; transition: background-color .6s; }
+#stacks.ligada { background: #f5f5f2; }
+.stk-canvas { position: absolute !important; inset: 0; }
+
+.stk-titulo { position: absolute; left: 5vw; top: 7vh; color: #141414; pointer-events: none;
+  opacity: 0; transform: translateY(24px); filter: blur(8px); transition: opacity .8s .6s, transform .8s .6s, filter .8s .6s; }
+#stacks.ligada .stk-titulo { opacity: 1; transform: none; filter: none; }
+.stk-kicker { margin: 0 0 10px; font: 400 12px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
+.stk-titulo h2 { margin: 0; font: 900 clamp(30px, 4.2vw, 64px)/0.9 Inter, sans-serif; letter-spacing: -0.05em; text-transform: uppercase; }
+
+/* nome e área embaixo de cada logo, só com a luz acesa */
+.stk-rotulo { display: flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; color: #141414;
+  opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+.stk-rotulo.on { opacity: 1; transform: none; }
+.stk-rotulo b { font: 600 14px/1 Figtree, sans-serif; }
+.stk-rotulo small { font: 400 10px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
+
+/* área de pegar a cordinha: invisível, segue o puxador; também funciona com clique e teclado */
+.stk-cordao { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; touch-action: none; cursor: none; z-index: 5; }
+.stk-cordao:focus-visible { outline: 2px solid #d9fd19; outline-offset: 2px; }
+.stk-dica { position: absolute; left: 70px; top: 50%; translate: 0 -50%; white-space: nowrap; color: #d9fd19;
+  font: 400 12px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; transition: opacity .4s;
+  animation: stk-pisca 2.4s ease-in-out infinite; }
+#stacks.ligada .stk-dica { opacity: 0; animation: none; }
+@keyframes stk-pisca { 50% { opacity: .35; } }
+/* no celular as colunas são estreitas: só o nome */
+@media (max-width: 600px) { .stk-rotulo b { font-size: 11px; } .stk-rotulo small { display: none; } }

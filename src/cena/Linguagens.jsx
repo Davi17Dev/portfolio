@@ -17,7 +17,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const suave = (v) => v * v * (3 - 2 * v);
 
 // logo do SVG (24 x 24) → peça com relevo, centrada na origem
-function geometria(d) {
+export function geometria(d) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
   const dados = new SVGLoader().parse(svg);
   const formas = dados.paths.flatMap((p) => SVGLoader.createShapes(p));
