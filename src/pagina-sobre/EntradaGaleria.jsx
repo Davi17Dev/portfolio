@@ -37,8 +37,8 @@ export default function EntradaGaleria() {
         sub={"Sistemas, sites e jogos que saíram do papel,\ndo TCC no SENAI até este portfólio."}
         cta="Ver os projetos"
         ctaHref="#projetos"
-        foto={{ src: "./davi-recorte.png", style: { left: 551, top: 360, height: 640, clipPath: "inset(0 7% 0 0)" } }}
-        fotoAlt="Davi Antônio, de camisa branca, gravata e óculos"
+        foto={{ src: "./davi-pose.webp", style: { left: 402, top: 462, height: 524 } }}
+        fotoAlt="Davi Antônio de perfil, com o rosto erguido, de óculos, camisa clara e gravata"
         paineis={PAINEIS}
         cardL={{ num: "5", titulo: <>projetos<br />no ar</>, texto: <>Do TCC ao 3D,<br />cada um com código.</> }}
         cardR={{ titulo: <>Aberto a<br />novos projetos</>, texto: <>Tem uma ideia?<br />Vamos conversar.</> }}
