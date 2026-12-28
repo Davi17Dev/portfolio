@@ -183,7 +183,7 @@ export default function OrbitHero({ fundo = "#fbfaf7", kicker, titulo1, titulo2,
         {kicker && <p className="abs kicker">{kicker}</p>}
         <h2 className="abs h1"><span className="l1">{titulo1}</span><span className="l2">{titulo2}</span></h2>
         <p className="abs sub">{sub.split("\n").map((l, i) => <span key={i}>{i > 0 && <br />}{l}</span>)}</p>
-        {cta && <a className="abs btn" href={ctaHref}>{cta} <Seta d="M6 1.5v9M2.5 7L6 10.5 9.5 7" /></a>}
+        {cta && <a className="abs btn" href={ctaHref} onClick={(ev) => { ev.preventDefault(); document.querySelector(ctaHref)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>{cta} <Seta d="M6 1.5v9M2.5 7L6 10.5 9.5 7" /></a>}
 
         <svg className="abs lines" viewBox="0 0 1440 981" aria-hidden="true">
           <path className="base" style={{ "--len": "240" }} d="M219 482C219 640 262 782 420 812" />

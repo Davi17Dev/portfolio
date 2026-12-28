@@ -8,8 +8,8 @@ export const SOBRE = {
       { label: "Sobre mim", href: "#historia" },
     ],
     right: [
-      { label: "Projetos", href: "#projetos" },
-      { label: "Stack", href: "#stack" },
+      { label: "Projetos", href: "#galeria" },
+      { label: "Stack", href: "#stacks" },
     ],
   },
   navCta: { label: "Contato", href: "#contato" },
@@ -27,7 +27,7 @@ export const SOBRE = {
 
   // sem livros nem carta: embaixo da foto vem a Minha história (o componente esconde os dois quando estão vazios)
   books: [],
-  bookCard: { href: "#projetos", open: "Abrir", close: "Fechar e mostrar o próximo projeto", folio: "1" },
+  bookCard: { href: "#galeria", open: "Abrir", close: "Fechar e mostrar o próximo projeto", folio: "1" },
 
   letter: {
     eyebrow: "Uma carta para o amanhã",

@@ -36,7 +36,7 @@ export default function EntradaGaleria() {
         titulo2="construí."
         sub={"Sistemas, sites e jogos que saíram do papel,\ndo TCC no SENAI até este portfólio."}
         cta="Ver os projetos"
-        ctaHref="#projetos"
+        ctaHref="#galeria"
         foto={{ src: "./davi-pose.webp", style: { left: 402, top: 462, height: 524 } }}
         fotoAlt="Davi Antônio de perfil, com o rosto erguido, de óculos, camisa clara e gravata"
         paineis={PAINEIS}

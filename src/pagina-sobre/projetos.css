@@ -1,0 +1,62 @@
+/* Galeria de projetos: pilha de telas cheias; o próximo projeto sobe por cima do anterior */
+#galeria { background: #f5f5f2; }
+:where(#galeria) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.prj { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.prj-tela { --fundo: #141414; --texto: #f5f5f2; --suave: rgba(245, 245, 242, .72); --linha: rgba(245, 245, 242, .28); --botao: #d9fd19; --no-botao: #141414;
+  position: relative; box-sizing: border-box; height: 100%; padding: 0 5vw; overflow: hidden; border-radius: 28px 28px 0 0;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 5vw;
+  background: var(--fundo); color: var(--texto); transform-origin: 50% 50%; }
+.prj-tela::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--sombra, 0); pointer-events: none; }
+.prj-tela.volt { --fundo: #d9fd19; --texto: #141414; --suave: rgba(20, 20, 20, .8); --linha: rgba(20, 20, 20, .35); --botao: #141414; --no-botao: #f5f5f2; }
+.prj-tela.branco { --fundo: #f5f5f2; --texto: #141414; --suave: rgba(20, 20, 20, .74); --linha: rgba(20, 20, 20, .25); --botao: #141414; --no-botao: #f5f5f2; }
+
+.prj-tipo { margin: 0 0 18px; font: 500 16px/1.3 Figtree, sans-serif; color: var(--suave); }
+.prj h3 { margin: 0; font: 400 clamp(44px, 6.2vw, 104px)/.95 "Instrument Serif", serif; letter-spacing: -.02em; text-wrap: balance; }
+.prj-sobre { margin: 26px 0 0; max-width: 42ch; font: 400 clamp(16px, 1.25vw, 19px)/1.5 Figtree, sans-serif; color: var(--suave); }
+.prj .prj-feito { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.prj-feito li { padding: 7px 12px; border: 1px solid var(--linha); border-radius: 99px; font: 500 13px/1 Figtree, sans-serif; }
+.prj-links { margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.prj-links a { padding: 16px 24px; border-radius: 99px; border: 1px solid var(--linha); color: inherit; text-decoration: none; font: 600 15px/1 Figtree, sans-serif; transition: transform .2s; }
+.prj-links a:first-child { background: var(--botao); border-color: var(--botao); color: var(--no-botao); }
+.prj-links a:hover { transform: translateY(-2px); }
+.prj-links a:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+/* a capa atrás e as telas em pé por cima da borda de baixo; tudo medido pela largura da área de fotos */
+.prj-fotos { position: relative; width: min(100%, 92vh); aspect-ratio: 1 / .86; justify-self: center; }
+.prj-img { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .55); }
+.prj-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prj-img.capa { left: 0; top: 0; width: 92%; aspect-ratio: 4 / 3; }
+.prj-fotos.n0 .capa { width: 100%; top: 6%; }
+.com-capa .prj-img:nth-child(2) { width: 27%; aspect-ratio: 3 / 4; left: 42%; bottom: 0; }
+.com-capa .prj-img:nth-child(3) { width: 27%; aspect-ratio: 3 / 4; right: 0; bottom: 8%; }
+/* sem capa: três telas em pé, em escada */
+.n3 .prj-img { width: 37%; aspect-ratio: 3 / 4; }
+.n3 .prj-img:nth-child(1) { left: 0; top: 0; }
+.n3 .prj-img:nth-child(2) { left: 31.5%; top: 18%; z-index: 1; }
+.n3 .prj-img:nth-child(3) { right: 0; bottom: 0; z-index: 2; }
+
+@media (max-width: 820px) {
+  .prj-tela { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 28px; padding: 0 24px; border-radius: 22px 22px 0 0; }
+  .prj-fotos { order: -1; width: min(100%, 42vh); }
+  .prj-tipo { margin-bottom: 10px; font-size: 14px; }
+  .prj-sobre { margin-top: 14px; font-size: 15px; }
+  .prj .prj-feito { margin-top: 16px; gap: 6px; }
+  .prj-links { margin-top: 20px; }
+  .prj-links a { padding: 14px 20px; }
+}
+/* tela muito baixa (celular deitado): sem empilhar, para nada ficar cortado */
+@media (max-height: 560px) {
+  .prj { position: static; height: auto; }
+  .prj-tela { padding-top: 40px; padding-bottom: 40px; }
+}
+
+/* convite para o palácio 3D (palacio.html), antes da pilha */
+.prj-palacio { position: relative; min-height: 86vh; display: grid; align-items: end; padding: 0 5vw 9vh; box-sizing: border-box; overflow: hidden; background: #141414; color: #f5f5f2; }
+.prj-palacio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.prj-palacio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 20, 20, .94) 12%, rgba(20, 20, 20, .5) 50%, transparent 80%); }
+.prj-palacio > div { position: relative; z-index: 1; }
+.prj-palacio h2 { margin: 0; max-width: 14ch; font: 400 clamp(42px, 5.6vw, 92px)/.98 "Instrument Serif", serif; letter-spacing: -.02em; text-wrap: balance; }
+.prj-palacio p { margin: 20px 0 28px; max-width: 44ch; font: 400 clamp(16px, 1.25vw, 19px)/1.5 Figtree, sans-serif; }
+.prj-palacio a { display: inline-block; padding: 18px 28px; border-radius: 99px; background: #d9fd19; color: #141414; text-decoration: none; font: 600 16px/1 Figtree, sans-serif; transition: transform .2s; }
+.prj-palacio a:hover { transform: translateY(-2px); }
+.prj-palacio a:focus-visible { outline: 3px solid #f5f5f2; outline-offset: 3px; }

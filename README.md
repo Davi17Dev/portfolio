@@ -46,6 +46,7 @@ cada rolagem avança uma cena, e o personagem é o próprio Davi, modelado, pint
 | O nome "Davi" escrito à mão | Traço SVG próprio, desenhado com GSAP DrawSVG no ritmo do scroll, sobre um cartão com faixas de texto |
 | O Funko do Davi dá oi, cruza os braços e mostra os projetos | Sequência de quadros renderizados no Blender e desenhados num `<canvas>` de acordo com o progresso do ScrollTrigger |
 | Ele senta no PC e a câmera entra na tela | Mais uma sequência de quadros e uma homografia de 4 pontos (CSS `matrix3d`) que cola a próxima seção na tela do monitor durante o zoom |
+| Palácio dos projetos (`palacio.html`) | React Three Fiber: um quarto temático por projeto, modelado no Blender, com três jeitos de visitar (rolar, escolher a porta ou andar com o boneco) |
 
 ## Stack
 

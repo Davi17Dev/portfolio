@@ -33,6 +33,7 @@ const STACKS = [
   { slug: "nodedotjs", area: "Back-end" },
   { slug: "postgresql", area: "Banco" },
   { slug: "mysql", area: "Banco" },
+  { slug: "firebase", area: "Banco" },
   { slug: "docker", area: "Infra" },
   { slug: "git", area: "Versões" },
   { slug: "github", area: "Versões" },

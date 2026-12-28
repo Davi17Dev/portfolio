@@ -1,0 +1,79 @@
+#palacio { height: calc(var(--telas) * 100vh); height: calc(var(--telas) * 100svh); } /* --telas vem da régua (rotas.js) */
+.pal-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #d9b59a; font-family: Figtree, sans-serif; color: #141414; }
+.pal-palco > :first-child { position: absolute !important; inset: 0; }
+.pal-ui { position: absolute; inset: 0; pointer-events: none; }
+.pal-ui button, .pal-ui a { pointer-events: auto; min-height: 44px; box-sizing: border-box; border-radius: 99px; font: 600 15px/1.2 Figtree, sans-serif; cursor: pointer; }
+.pal-ui button { padding: 10px 18px; border: 1px solid #141414; background: #f5f5f2; color: #141414; }
+.pal-ui button.forte { background: #d9fd19; }
+.pal-ui button:disabled, .pal-ui button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.pal-ui :focus-visible { outline: 3px solid #141414; outline-offset: 2px; box-shadow: 0 0 0 7px #d9fd19; }
+.pal-ui .pal-sair { position: absolute; top: 14px; right: 14px; }
+.pal-ui .pal-entrar { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); white-space: nowrap; }
+.pal-opcoes { position: absolute; left: 0; right: 0; bottom: 20px; display: grid; gap: 12px; }
+.pal-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 12px; }
+.pal-nav .num, .pal-topo .num { display: none; }
+.pal-topo { position: absolute; left: 24px; top: 14px; display: flex; gap: 6px; }
+.pal-ui .pal-topo button { min-width: 44px; padding-inline: 14px; font-size: 14px; }
+.pal-ui .pal-topo [aria-current] { background: #141414; color: #f5f5f2; }
+
+.pal-jogo { position: absolute; inset: 0; outline: none; }
+.pal-onde, .pal-ajuda { position: absolute; left: 24px; margin: 0; padding: 8px 14px; border-radius: 99px; background: #141414; color: #f5f5f2; }
+.pal-onde { top: 14px; font: 400 24px/1.1 "Instrument Serif", serif; }
+.pal-ajuda { bottom: 24px; font-size: 14px; }
+.pal-acoes { position: absolute; right: 24px; bottom: 24px; display: flex; gap: 8px; }
+.pal-direcional { display: none; position: absolute; left: 20px; bottom: 24px; width: 120px; height: 120px; border-radius: 50%; background: rgba(20, 20, 20, .45); border: 2px solid #f5f5f2; pointer-events: auto; touch-action: none; }
+.pal-direcional i { position: absolute; inset: 34px; border-radius: 50%; background: #d9fd19; border: 1px solid #141414; }
+.pal-ajuda .toque { display: none; }
+@media (pointer: coarse), (max-width: 759px) {
+  .pal-direcional { display: block; }
+  .teclas { display: none; }
+  .pal-ajuda .toque { display: inline; }
+  .pal-onde { left: 8px; }
+  .pal-ajuda { left: 8px; top: 62px; bottom: auto; }
+  .pal-acoes { right: 12px; flex-direction: column; align-items: flex-end; }
+}
+
+.pal-cartao { position: absolute; left: 24px; top: calc(50% + 24px); transform: translateY(-50%); width: min(400px, 36vw); max-height: calc(100% - 140px); overflow: auto;
+  box-sizing: border-box; padding: 24px; border-radius: 20px; background: #f5f5f2; pointer-events: auto; }
+.pal-cartao p { margin: 0; font-size: 15px; line-height: 1.45; }
+.pal-cartao h2 { margin: 6px 0 12px; font: 400 clamp(32px, 3.6vw, 52px)/1 "Instrument Serif", serif; }
+.pal-cartao h2:focus { outline: none; }
+.pal-cartao h2:focus-visible { outline: 3px solid #141414; }
+.pal-cartao ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; padding: 0; list-style: none; }
+.pal-cartao li { padding: 5px 10px; border: 1px solid rgba(20, 20, 20, .3); border-radius: 99px; font-size: 13px; }
+.pal-linha { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pal-cartao .pal-linha { gap: 6px; }
+.pal-cartao .pal-linha > button { padding-inline: 13px; }
+.pal-linha a { display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #141414; background: #141414; color: #f5f5f2; text-decoration: none; }
+.pal-fotos { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(20, 20, 20, .2); }
+.pal-fotos + .pal-linha { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(20, 20, 20, .2); }
+
+.pal-fade { position: absolute; inset: 0; background: #141414; opacity: 0; transition: opacity .18s; pointer-events: none; }
+.pal-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pal-fim { min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; align-content: center; gap: 20px; font: 400 36px "Instrument Serif", serif; }
+.pal-fim p { margin: 0; }
+.pal-fim a { padding: 16px 24px; border-radius: 99px; background: #141414; color: #f5f5f2; text-decoration: none; font: 600 15px/1 Figtree, sans-serif; }
+.pal-fim a:focus-visible { outline: 3px solid #141414; outline-offset: 3px; }
+
+/* o mesmo limite do código (tela estreita ou em pé): cartão embaixo */
+@media (max-width: 759px), (orientation: portrait) {
+  .pal-topo { left: 8px; gap: 4px; }
+  .pal-ui .pal-topo button { padding-inline: 0; }
+  .pal-topo .num { display: inline; }
+  .pal-topo .nome { display: none; }
+  .pal-ui .pal-sair { right: 8px; padding-inline: 11px; font-size: 14px; }
+  .pal-cartao { left: 8px; right: 8px; top: auto; bottom: 8px; transform: none; width: auto; max-height: 60%; padding: 16px; }
+  .pal-cartao h2 { font-size: 30px; margin: 2px 0 8px; }
+  .pal-cartao p { font-size: 14px; }
+  .pal-cartao ul { margin: 8px 0; }
+  .pal-cartao .pal-linha { gap: 6px; margin-top: 8px; }
+  .pal-cartao .pal-linha > * { padding-inline: 13px; font-size: 14px; }
+  .pal-cartao .pal-fotos, .pal-cartao .pal-fotos + .pal-linha { margin-top: 10px; padding-top: 8px; }
+  .pal-cartao .pal-fotos .pal-linha { gap: 4px; }
+  .pal-cartao.perto .pal-fotos button { padding-inline: 7px; font-size: 13px; } /* os três numa linha só */
+  /* com uma foto aberta, a tela é dela */
+  .pal-cartao.perto ul, .pal-cartao.perto .pal-texto, .pal-proximo { display: none; } /* os números do topo já levam ao próximo */
+}
+/* andando, o cartão some sem perder o foco */
+.pal-cartao, .pal-opcoes { transition: opacity .3s; }
+.pal-cartao.indo, .pal-cartao.indo *, .pal-opcoes.indo, .pal-opcoes.indo * { opacity: 0; pointer-events: none; }
