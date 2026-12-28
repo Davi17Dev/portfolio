@@ -1,7 +1,7 @@
 // Galeria de projetos: cada projeto ocupa a tela e o próximo sobe por cima (pilha com position: sticky).
 // Os textos, imagens e links ficam em src/dados/projetos.js.
 // O id é "galeria" porque "projetos" já existe no protótipo (o trecho do Funko).
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./projetos.css";
@@ -29,6 +29,22 @@ export default function Projetos() {
     return () => mm.revert();
   }, []);
 
+  // volta do palácio: se o navegador recarregou a página, ela ainda cresce por um tempo; segura no convite até assentar
+  useEffect(() => {
+    const limpar = (e) => { if (e.persisted) sessionStorage.removeItem("palacio"); }; // voltou da memória, já no lugar certo
+    addEventListener("pageshow", limpar);
+    let parar;
+    if (sessionStorage.getItem("palacio")) {
+      sessionStorage.removeItem("palacio");
+      const alvo = raiz.current, ir = () => { if (Math.abs(alvo.getBoundingClientRect().top) > 1) alvo.scrollIntoView({ behavior: "instant" }); };
+      const id = setInterval(ir, 100), fim = setTimeout(() => parar(), 4000), gestos = ["wheel", "touchstart", "pointerdown", "keydown"];
+      parar = () => { clearInterval(id); clearTimeout(fim); gestos.forEach((g) => removeEventListener(g, parar)); };
+      gestos.forEach((g) => addEventListener(g, parar, { passive: true }));
+      ir();
+    }
+    return () => { parar?.(); removeEventListener("pageshow", limpar); };
+  }, []);
+
   // com Tab, o link de um projeto coberto pelo próximo ficaria escondido: volta para a tela dele
   const aoFocar = (ev, i) => {
     if (!ev.target.matches(":focus-visible")) return;
@@ -43,7 +59,7 @@ export default function Projetos() {
         <div>
           <h2>Visite os projetos num palácio 3D</h2>
           <p>Um quarto para cada projeto. Role, escolha uma porta ou ande com o meu boneco de Lego.</p>
-          <a href="./palacio.html">Entrar no palácio</a>
+          <a href="./palacio.html" onClick={() => sessionStorage.setItem("palacio", "1")}>Entrar no palácio</a>
         </div>
       </div>
       <ol>
