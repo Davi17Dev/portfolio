@@ -149,10 +149,13 @@ function sequencia(prefixo, n) {
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const faixa = (p, a, b) => clamp((p - a) / (b - a));
 
+// trecho preso: a seção é mais alta que o palco grudado (sticky no CSS) e a animação dura essa diferença
+const preso = (sel) => { const s = document.querySelector(sel); return { trigger: s, start: "top top", end: () => "+=" + (s.offsetHeight - s.firstElementChild.offsetHeight) }; };
+
 // ---------- 2. nome desenhado ----------
 const tracos = gsap.utils.toArray(".nome .t");
 gsap.set(tracos, { drawSVG: "0%" });
-const tlNome = gsap.timeline({ scrollTrigger: { trigger: "#assinatura", start: "top top", end: "+=220%", pin: true, scrub: 0.6 } });
+const tlNome = gsap.timeline({ scrollTrigger: { ...preso("#assinatura"), scrub: 0.6 } });
 tlNome.fromTo(".cartao", { scale: 1.35, borderRadius: 0 }, { scale: 1, borderRadius: 6, ease: "none", duration: 0.25 }, 0)
   .fromTo(".faixa-a span", { xPercent: 0 }, { xPercent: -45, ease: "none", duration: 1 }, 0)
   .fromTo(".faixa-b span", { xPercent: -45 }, { xPercent: 0, ease: "none", duration: 1 }, 0);
@@ -180,7 +183,7 @@ const caixa = document.querySelector(".funko-caixa");
 const projetos = document.getElementById("projetos");
 const alvo = { left: 0, top: 0, width: 0 };
 function medirFinal() {
-  const W = innerWidth, H = innerHeight;
+  const { clientWidth: W, clientHeight: H } = projetos.parentElement;
   projetos.classList.remove("empilhado");
   const livre = projetos.offsetLeft - 24; // espaço à esquerda dos projetos
   if (livre >= 320) {
@@ -193,7 +196,7 @@ function medirFinal() {
 }
 medirFinal();
 ScrollTrigger.addEventListener("refreshInit", medirFinal);
-gsap.timeline({ scrollTrigger: { trigger: "#funko", start: "top top", end: "+=320%", pin: true, scrub: 0.5, invalidateOnRefresh: true,
+gsap.timeline({ scrollTrigger: { ...preso("#funko"), scrub: 0.5, invalidateOnRefresh: true,
   onUpdate: (st) => { funkoP = st.progress; desenharFunko(); } } })
   .fromTo("#balao1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.08 }, 0.12)
   .to("#balao1", { opacity: 0, y: -20, duration: 0.06 }, 0.46)
@@ -208,7 +211,7 @@ const IW = 1600, IH = 900;
 const TELA = [[340.3, 141.0], [1074.0, 222.7], [358.1, 813.3], [1067.6, 631.1]]; // cantos da tela no último quadro (sup-esq, sup-dir, inf-esq, inf-dir)
 let geo = null, mesaP = 0, mesaUlt = -1;
 function medirMesa() {
-  const Wm = document.documentElement.clientWidth, Hm = innerHeight, d = Math.min(devicePixelRatio || 1, 2); // sem a barra de rolagem, como a página Sobre
+  const { clientWidth: Wm, clientHeight: Hm } = mc.parentElement, d = Math.min(devicePixelRatio || 1, 2); // o palco, e não a janela: no celular a janela muda com a barra
   mc.width = Wm * d; mc.height = Hm * d;
   // tela em pé: mostra a cena inteira (900 px do quadro, centrados no PC e no Funko) em vez de cortar as laterais
   const retrato = Wm < Hm;
@@ -237,7 +240,7 @@ function renderMesa() {
 }
 seqM.aoCarregar.push(() => { mesaUlt = -1; renderMesa(); });
 medirMesa(); addEventListener("resize", () => { medirMesa(); renderMesa(); });
-ScrollTrigger.create({ trigger: "#mesa", start: "top top", end: "+=360%", pin: true, scrub: true,
+ScrollTrigger.create({ ...preso("#mesa"), scrub: true,
   onUpdate: (st) => { mesaP = st.progress; renderMesa(); }, onRefresh: () => { medirMesa(); renderMesa(); },
   // no fim do zoom a mesa some e aparece a página Sobre de verdade, que estava por baixo no mesmo lugar
   onLeave: () => { document.querySelector(".mesa-palco").style.visibility = "hidden"; }, onEnterBack: () => { document.querySelector(".mesa-palco").style.visibility = ""; } });

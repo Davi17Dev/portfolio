@@ -1,5 +1,5 @@
 /* Minha história: fundo preto canaleta, texto branco visto, destaque em verde volt */
-#historia { background: #141414; } /* sem fresta clara entre o fim do degradê e a linha do tempo */
+#historia { background: #141414; overflow-x: clip; } /* sem fresta clara entre o fim do degradê e a linha do tempo */
 /* começa por cima do fim do degradê (-100vh): quando o preto termina de subir, a camada do título já está presa no topo */
 .hist { position: relative; z-index: 1; margin-top: -100vh; color: #f5f5f2; }
 
@@ -12,7 +12,7 @@
   font: 900 17vw/0.86 Inter, sans-serif; letter-spacing: -0.05em; text-transform: uppercase;
 }
 .hist-palavra { display: block; }
-.hist-letra { display: inline-block; }
+.hist-letra { display: inline-block; opacity: 0; visibility: hidden; } /* escondida até a animação: senão o título aparece antes da hora */
 
 /* a linha do tempo rola por baixo da camada parada; o espaço no topo é o tempo do título aparecer e encolher */
 .hist-corpo { position: relative; z-index: 1; margin-top: -100vh; padding: 380vh 0 35vh; /* 250% do título + 1 tela até a primeira etapa entrar */ }

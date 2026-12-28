@@ -1,9 +1,9 @@
 /* Galeria de projetos: pilha de telas cheias; o próximo projeto sobe por cima do anterior */
 #galeria { background: #f5f5f2; }
 :where(#galeria) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
-.prj { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.prj { position: sticky; top: 0; height: 100vh; height: 100lvh; } /* lvh: cobre a tela inteira quando a barra do celular some */
 .prj-tela { --fundo: #141414; --texto: #f5f5f2; --suave: rgba(245, 245, 242, .72); --linha: rgba(245, 245, 242, .28); --botao: #d9fd19; --no-botao: #141414;
-  position: relative; box-sizing: border-box; height: 100%; padding: 0 5vw; overflow: hidden; border-radius: 28px 28px 0 0;
+  position: relative; box-sizing: border-box; height: 100%; padding: 0 5vw calc(100lvh - 100svh); overflow: hidden; border-radius: 28px 28px 0 0;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 5vw;
   background: var(--fundo); color: var(--texto); transform-origin: 50% 50%; }
 .prj-tela::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--sombra, 0); pointer-events: none; }
@@ -36,7 +36,7 @@
 .n3 .prj-img:nth-child(3) { right: 0; bottom: 0; z-index: 2; }
 
 @media (max-width: 820px) {
-  .prj-tela { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 28px; padding: 0 24px; border-radius: 22px 22px 0 0; }
+  .prj-tela { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 28px; padding: 0 24px calc(100lvh - 100svh); border-radius: 22px 22px 0 0; }
   .prj-fotos { order: -1; width: min(100%, 42vh); }
   .prj-tipo { margin-bottom: 10px; font-size: 14px; }
   .prj-sobre { margin-top: 14px; font-size: 15px; }
