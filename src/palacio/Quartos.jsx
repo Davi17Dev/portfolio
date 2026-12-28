@@ -11,10 +11,12 @@ import { DIST, angulo, polar, raioParede } from "./rotas.js";
 import { MOLDURA, arrumar } from "./parede.js";
 import { useLego } from "./Jogo.jsx";
 import { reduz } from "./Camera.jsx";
+import { FORA, SALAO, comodo, enxergar } from "./visao.js";
+import { leve, ligado } from "./ligado.js";
 
 // ---------- fotos ----------
 const celular = matchMedia("(max-width: 759px)").matches;
-const NA_PAREDE = celular ? 768 : 1024, ABERTA = celular ? 1024 : 1600; // maior lado das texturas: a memória é o limite do celular
+const NA_PAREDE = celular ? 512 : 1024, ABERTA = celular ? 1024 : 1600; // maior lado das texturas: a memória é o limite do celular
 
 let fila = Promise.resolve(); // uma por vez, decodificada fora da linha principal
 const carregar = (src, lado, gl, vale) => (fila = fila.then(async () => {
@@ -124,12 +126,59 @@ export function Porta({ p, i, pontos, fontes, ativa, comPlacas, api }) {
   );
 }
 
+// ---------- o que se vê daqui ----------
+// quem mora em cada cômodo (0 a 4 quartos, 5 salão, 6 fora): some da cena quando nenhuma porta mostra o lugar
+const moradores = Array.from({ length: 7 }, () => new Set());
+const mostrar = (n, sim) => moradores[n].forEach((o) => { o.visible = sim; });
+export const mostrarTudo = () => moradores.forEach((_, n) => mostrar(n, true));
+export function NoComodo({ n, children }) {
+  const g = useRef(null);
+  useEffect(() => { const o = g.current; moradores[n].add(o); return () => { moradores[n].delete(o); }; }, [n]);
+  return <group ref={g}>{children}</group>;
+}
+const canto = new THREE.Vector3(), frente = new THREE.Vector3(), visto = new Uint8Array(7);
+export const vista = { muda: 0 }; // sobe quando algum cômodo ou nível de detalhe troca
+export function Visao({ cena, luzes }) { // depois da câmera, antes de desenhar
+  const partes = useMemo(() => {
+    const acha = (x) => cena.getObjectByName(x);
+    // cada parte tem o desenho completo e o de longe (LOD); no celular os dois vêm num lote só
+    const par = (nome) => ({ perto: acha(nome + (leve ? "_leve" : "_m")), longe: acha(nome + (leve ? "_leve_longe" : "_longe")) });
+    const quartos = [1, 2, 3, 4, 5].map((k) => ({ ...par("quarto_" + k), n: k - 1 }));
+    quartos.forEach((q, n) => moradores[n].add(acha("quarto_" + (n + 1))));
+    ["exterior", "ciprestes"].map(acha).filter(Boolean).forEach((o) => moradores[FORA].add(o));
+    return [...quartos, { ...par("casca_norte"), n: SALAO }, { ...par("casca_sul"), n: SALAO }, { ...par("exterior_predio"), n: FORA }, { ...par("exterior_patio"), n: FORA }].filter((p) => p.longe);
+  }, [cena]);
+  const antes = useRef("");
+  useEffect(() => () => moradores.forEach((m) => m.clear()), []);
+  useFrame(({ camera }) => {
+    const { x, z } = camera.position, aqui = comodo(x, z);
+    const tudo = luzes.current?.sol?.shadow.needsUpdate; // a sombra do sol é desenhada uma vez, com o palácio inteiro
+    // abertura da vista em planta: os quatro cantos da tela, com folga
+    camera.updateMatrixWorld(); camera.getWorldDirection(frente);
+    const rumo = Math.atan2(frente.x, -frente.z); let meia = 0;
+    for (const [cx, cy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      canto.set(cx, cy, 0.5).unproject(camera).sub(camera.position);
+      const a = Math.atan2(canto.x, -canto.z) - rumo; meia = Math.max(meia, Math.abs(Math.atan2(Math.sin(a), Math.cos(a))));
+    }
+    if (tudo || !ligado("oculta") || Math.abs(frente.y) > 0.85) visto.fill(1); else enxergar(x, z, rumo, Math.min(Math.PI, meia + 0.06), visto);
+    let agora = visto.join("");
+    for (let n = 0; n < 7; n++) mostrar(n, !!visto[n]);
+    for (const p of partes) {
+      // no celular o salão fica sempre completo: a versão simples entorta a luz pronta do piso
+      const longe = !tudo && ligado("longe") && p.n !== aqui && (p.n === SALAO ? !leve && aqui === FORA && z > 45 : p.n === FORA || aqui === FORA || Math.hypot(x, z) < 9);
+      p.longe.visible = longe; if (p.perto) p.perto.visible = !longe;
+      agora += +longe;
+    }
+    if (agora !== antes.current) { antes.current = agora; vista.muda++; }
+  });
+  return null;
+}
+
 // ---------- movimento ----------
-export function Tema({ cena, atual, luzes }) {
+export function Tema({ cena, atual }) {
   const o = useMemo(() => {
     const n = (nome) => cena.getObjectByName(nome);
     const r = { bichos: ["bicho_vaca", "bicho_porco", "bicho_galinha"].map(n), barras: [1, 2, 3, 4, 5].map((k) => n("barra_" + k)), planetas: [n("planeta_1"), n("planeta_2")], cadeira: n("cadeira_1"), chamas: [n("chama_1"), n("chama_2")] };
-    r.quartos = [1, 2, 3, 4, 5].map((k) => n("quarto_" + k));
     r.moveis = [r.bichos, [...r.barras, ...r.planetas], [r.cadeira], r.chamas, []];
     r.bichos.forEach((b) => b.rotation.reorder("YXZ"));
     r.giro0 = r.cadeira.rotation.y;
@@ -137,9 +186,7 @@ export function Tema({ cena, atual, luzes }) {
   }, [cena]);
   // menos chamadas de desenho: o que se mexe só aparece no quarto e nos vizinhos
   useEffect(() => { o.moveis.forEach((l, n) => l.forEach((x) => { x.visible = atual >= 0 && Math.abs(n - atual) < 2; })); }, [o, atual]);
-  useFrame(({ clock, camera }, dt) => {
-    const tudo = luzes.current?.sol.shadow.needsUpdate; // a sombra do sol é desenhada uma vez, com o palácio inteiro
-    for (let n = 0; n < 5; n++) o.quartos[n].visible = tudo || n === 2 || camera.position.z < 22; // de fora, pela entrada, só se vê o do meio
+  useFrame(({ clock }, dt) => {
     const i = atual, t = clock.elapsedTime;
     if (reduz) return;
     if (i === 0) for (let n = 0; n < 3; n++) o.bichos[n].rotation.z = Math.sin(t * (1.6 + n * 0.5) + n) * 0.09;

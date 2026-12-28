@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { olharJogo } from "./jogo.js";
 import { reduz } from "./Camera.jsx";
+import { leve } from "./ligado.js";
 
 const LEGO = "./modelos/lego-davi.glb"; // não importar de cena/modelo.js: ele carrega os dois bonecos na hora
 export const ESCALA = 0.4; // 3,75 unidades de altura -> 1,5 m
@@ -34,7 +35,9 @@ export function Boneco({ api, onPronto }) {
     const passo = j.andando && !reduz ? Math.sin(j.passada) * 0.6 : 0;
     for (let k = 1; k < 5; k++) g.children[k].rotation.x += (passo * PARTES[k][2] * (k > 2 ? 0.8 : 1) - g.children[k].rotation.x) * 0.35;
   });
-  return <group ref={grupo} scale={ESCALA} visible={false}>{lego.partes.map((x, k) => <mesh castShadow receiveShadow key={k} geometry={x.geo} material={lego.material} position={x.p} />)}</group>;
+  return <group ref={grupo} scale={ESCALA} visible={false}>{lego.partes.map((x, k) => <mesh castShadow receiveShadow key={k} geometry={x.geo} material={lego.material} position={x.p} />)}
+    {leve && <mesh position-y={0.03} rotation-x={-Math.PI / 2}><circleGeometry args={[1.1, 24]} /><meshBasicMaterial color="#000" transparent opacity={0.35} depthWrite={false} /></mesh>}
+  </group>;
 }
 
 // arrastar na cena gira o olhar; as teclas valem na página toda enquanto o jogo está aberto

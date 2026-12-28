@@ -1,7 +1,7 @@
-#palacio { height: calc(var(--telas) * 100vh); height: calc(var(--telas) * 100svh); } /* --telas vem da régua (rotas.js) */
-.pal-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #d9b59a; font-family: Figtree, sans-serif; color: #141414; }
+#palacio { height: calc(var(--telas) * 100vh); height: calc(var(--telas) * 100lvh); } /* --telas vem da régua (rotas.js) */
+.pal-palco { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #d9b59a; font-family: Figtree, sans-serif; color: #141414; }
 .pal-palco > :first-child { position: absolute !important; inset: 0; }
-.pal-ui { position: absolute; inset: 0; pointer-events: none; }
+.pal-ui { position: absolute; inset: 0 0 calc(100lvh - 100dvh); /* botões sempre acima da barra do celular */ pointer-events: none; }
 .pal-ui button, .pal-ui a { pointer-events: auto; min-height: 44px; box-sizing: border-box; border-radius: 99px; font: 600 15px/1.2 Figtree, sans-serif; cursor: pointer; }
 .pal-ui button { padding: 10px 18px; border: 1px solid #141414; background: #f5f5f2; color: #141414; }
 .pal-ui button.forte { background: #d9fd19; }

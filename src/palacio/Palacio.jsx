@@ -1,20 +1,22 @@
 // Palácio 3D: cinco quartos temáticos e três jeitos de visitar. Rolar e clicar são o mesmo passeio; o jogo é à parte.
 // Modelo: D:\modelos 3d\palacio-blocos.blend -> public/modelos/palacio.glb. A régua e os trajetos estão em rotas.js.
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { PROJETOS } from "../dados/projetos.js";
 import { TOTAL, lerPontos } from "./rotas.js";
 import Camera, { reduz } from "./Camera.jsx";
-import { Enfeites, Obra, Porta, Tema } from "./Quartos.jsx";
-import { Ambiente } from "./Ambiente.jsx";
-import Efeitos from "./Efeitos.jsx";
+import { Enfeites, NoComodo, Obra, Porta, Tema, Visao } from "./Quartos.jsx";
+import { leve } from "./ligado.js";
+import "./acabamento.js";
 import { Boneco, Controles, Direcional } from "./Jogo.jsx";
 import "./palacio.css";
 
-const MODELO = "./modelos/palacio.glb";
+// cada aparelho baixa só o seu caminho: luz ao vivo e efeitos no computador, luz pronta no celular
+const Ambiente = lazy(() => (leve ? import("./Leve.jsx") : import("./Ambiente.jsx")));
+const MODELO = leve ? "./modelos/palacio-leve.glb" : "./modelos/palacio.glb";
 
-function Cena({ api, secao, cartao, fade, estado, onEstado, fontes, paredes, onQuadros, jogo, centro, onJogoPronto, onFoto, onEsc }) {
+function Cena({ api, secao, cartao, fade, estado, onEstado, fontes, paredes, onQuadros, jogo, centro, onJogoPronto, onFoto, onEsc, onDpr }) {
   const { scene } = useGLTF(MODELO);
   const pontos = useMemo(() => lerPontos(scene), [scene]);
   const luzes = useRef(null); // o sol e a luz do quarto, que os efeitos também leem
@@ -22,19 +24,19 @@ function Cena({ api, secao, cartao, fade, estado, onEstado, fontes, paredes, onQ
   return (
     <>
       <fog attach="fog" args={["#c9d3da", 70, 330]} />
-      <Ambiente cena={scene} pontos={pontos} atual={atual} api={api} luzes={luzes} />
-      <Tema cena={scene} atual={atual} luzes={luzes} />
+      <Ambiente cena={scene} pontos={pontos} atual={atual} api={api} luzes={luzes} onDpr={onDpr} />
+      <Tema cena={scene} atual={atual} />
       <primitive object={scene} />
       {PROJETOS.map((p, n) => (
         <React.Fragment key={p.nome}>
           <Porta p={p} i={n} pontos={pontos} fontes={fontes} ativa={fase === "salao"} comPlacas={atual >= 0 && Math.abs(atual - n) < 2} api={api} />
-          <Obra p={p} i={n} pontos={pontos} quadros={paredes[n]} onQuadros={onQuadros} api={api} perto={Math.abs(n - centro) < 2}
-            ativa={(noQuarto && i === n) || (fase === "jogo" && foto < 0)} foto={foto >= 0 && i === n ? foto : undefined} />
+          <NoComodo n={n}><Obra p={p} i={n} pontos={pontos} quadros={paredes[n]} onQuadros={onQuadros} api={api} perto={Math.abs(n - centro) < 2}
+            ativa={(noQuarto && i === n) || (fase === "jogo" && foto < 0)} foto={foto >= 0 && i === n ? foto : undefined} /></NoComodo>
         </React.Fragment>
       ))}
-      <Enfeites pontos={pontos} perto={centro > 2} atual={atual} noJogo={fase === "jogo"} />
+      <NoComodo n={4}><Enfeites pontos={pontos} perto={centro > 2} atual={atual} noJogo={fase === "jogo"} /></NoComodo>
       <Camera pontos={pontos} paredes={paredes} api={api} secao={secao} cartao={cartao} fade={fade} onEstado={onEstado} />
-      <Efeitos atual={atual} luzes={luzes} />
+      <Visao cena={scene} luzes={luzes} />
       {jogo && <Suspense fallback={null}><Boneco api={api} onPronto={onJogoPronto} /></Suspense>}
       {fase === "jogo" && <Controles api={api} onFoto={onFoto} onEsc={onEsc} />}
     </>
@@ -56,6 +58,7 @@ export default function Palacio({ onSair }) {
   const [estado, setEstado] = useState({ fase: "chegada", i: 0, foto: -1, perto: -1 });
   const [paredes, setParedes] = useState([]); // fotos medidas e arrumadas, por projeto
   const onQuadros = useCallback((n, quadros) => setParedes((ps) => { const x = [...ps]; x[n] = quadros; return x; }), []);
+  const [dpr, setDpr] = useState([1, 1.5]); // no celular, Leve.jsx abaixa se os quadros caírem
   const [visivel, setVisivel] = useState(true);
   const [fontes, setFontes] = useState(false);
   const [jogo, setJogo] = useState(false); // o boneco está carregando ou em cena
@@ -106,9 +109,9 @@ export default function Palacio({ onSair }) {
   return (
     <section id="palacio" ref={secao} style={{ "--telas": TOTAL + 1 }} aria-label="Galeria em forma de palácio">
       <div className="pal-palco">
-        <Canvas flat shadows="percentage" gl={{ antialias: false }} dpr={[1, 1.5]} frameloop={visivel ? "always" : "never"} camera={{ position: [0, 17, 92], fov: 55, near: 0.1, far: 500 }}>
+        <Canvas flat shadows={leve ? false : "percentage"} gl={{ antialias: leve, alpha: !leve, powerPreference: "high-performance" }} dpr={dpr} frameloop={visivel ? "always" : "never"} camera={{ position: [0, 17, 92], fov: 55, near: 0.1, far: 500 }}>
           <Suspense fallback={null}>
-            <Cena api={api} secao={secao} cartao={cartao} fade={fade} estado={estado} onEstado={setEstado} fontes={fontes} paredes={paredes} onQuadros={onQuadros}
+            <Cena api={api} secao={secao} cartao={cartao} fade={fade} estado={estado} onEstado={setEstado} onDpr={setDpr} fontes={fontes} paredes={paredes} onQuadros={onQuadros}
               jogo={jogo} centro={centro} onJogoPronto={jogoPronto} onFoto={() => perto >= 0 && usar((a) => a.abrir(i, perto))} onEsc={() => (foto >= 0 ? abrir(-1) : sairDoJogo())} />
           </Suspense>
         </Canvas>

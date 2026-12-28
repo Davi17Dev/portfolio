@@ -2,6 +2,7 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { SALAO, TOTAL, angulo, fotoDaParada, lerPontos, local, marca, parada, paradaDaFoto, quantiza, trecho } from "./rotas.js";
 import { BONECO, andar, lerCirculos, livre, quartoDe } from "./colisao.js";
 
@@ -19,7 +20,7 @@ assert.equal(antes, 4); assert.equal(local(SALAO), -1); assert.equal(trecho(TOTA
 // colisão, com o modelo de verdade
 globalThis.self = globalThis;
 const b = readFileSync(new URL("../../public/modelos/palacio.glb", import.meta.url));
-const { scene } = await new Promise((ok, erro) => new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), "", ok, erro));
+const { scene } = await new Promise((ok, erro) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), "", ok, erro));
 const P = lerPontos(scene), C = lerCirculos(P);
 assert(C.every((l) => l.length), "faltam círculos no modelo");
 const alvos = [P.salao, ...[0, 1, 2, 3, 4].map((i) => parada(P, i))];
