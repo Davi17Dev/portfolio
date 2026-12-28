@@ -34,7 +34,7 @@ export function Boneco({ api, onPronto }) {
     const passo = j.andando && !reduz ? Math.sin(j.passada) * 0.6 : 0;
     for (let k = 1; k < 5; k++) g.children[k].rotation.x += (passo * PARTES[k][2] * (k > 2 ? 0.8 : 1) - g.children[k].rotation.x) * 0.35;
   });
-  return <group ref={grupo} scale={ESCALA} visible={false}>{lego.partes.map((x, k) => <mesh key={k} geometry={x.geo} material={lego.material} position={x.p} />)}</group>;
+  return <group ref={grupo} scale={ESCALA} visible={false}>{lego.partes.map((x, k) => <mesh castShadow receiveShadow key={k} geometry={x.geo} material={lego.material} position={x.p} />)}</group>;
 }
 
 // arrastar na cena gira o olhar; as teclas valem na página toda enquanto o jogo está aberto

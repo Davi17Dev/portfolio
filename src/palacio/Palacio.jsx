@@ -7,6 +7,8 @@ import { PROJETOS } from "../dados/projetos.js";
 import { TOTAL, lerPontos } from "./rotas.js";
 import Camera, { reduz } from "./Camera.jsx";
 import { Enfeites, Obra, Porta, Tema } from "./Quartos.jsx";
+import { Ambiente } from "./Ambiente.jsx";
+import Efeitos from "./Efeitos.jsx";
 import { Boneco, Controles, Direcional } from "./Jogo.jsx";
 import "./palacio.css";
 
@@ -15,14 +17,13 @@ const MODELO = "./modelos/palacio.glb";
 function Cena({ api, secao, cartao, fade, estado, onEstado, fontes, paredes, onQuadros, jogo, centro, onJogoPronto, onFoto, onEsc }) {
   const { scene } = useGLTF(MODELO);
   const pontos = useMemo(() => lerPontos(scene), [scene]);
+  const luzes = useRef(null); // o sol e a luz do quarto, que os efeitos também leem
   const { fase, i, foto } = estado, noQuarto = fase === "quarto", atual = fase === "chegada" || fase === "salao" ? -1 : i;
   return (
     <>
-      <color attach="background" args={["#d9b59a"]} />
-      <fog attach="fog" args={["#d9b59a", 60, 230]} />
-      <directionalLight position={[30, 40, 20]} intensity={1.1} color="#ffe6cc" />
-      <directionalLight position={[-30, 12, -15]} intensity={0.5} color="#c4ccff" />
-      <Tema cena={scene} pontos={pontos} atual={atual} />
+      <fog attach="fog" args={["#c9d3da", 70, 330]} />
+      <Ambiente cena={scene} pontos={pontos} atual={atual} api={api} luzes={luzes} />
+      <Tema cena={scene} atual={atual} luzes={luzes} />
       <primitive object={scene} />
       {PROJETOS.map((p, n) => (
         <React.Fragment key={p.nome}>
@@ -33,6 +34,7 @@ function Cena({ api, secao, cartao, fade, estado, onEstado, fontes, paredes, onQ
       ))}
       <Enfeites pontos={pontos} perto={centro > 2} atual={atual} noJogo={fase === "jogo"} />
       <Camera pontos={pontos} paredes={paredes} api={api} secao={secao} cartao={cartao} fade={fade} onEstado={onEstado} />
+      <Efeitos atual={atual} luzes={luzes} />
       {jogo && <Suspense fallback={null}><Boneco api={api} onPronto={onJogoPronto} /></Suspense>}
       {fase === "jogo" && <Controles api={api} onFoto={onFoto} onEsc={onEsc} />}
     </>
@@ -104,7 +106,7 @@ export default function Palacio({ onSair }) {
   return (
     <section id="palacio" ref={secao} style={{ "--telas": TOTAL + 1 }} aria-label="Galeria em forma de palácio">
       <div className="pal-palco">
-        <Canvas flat dpr={[1, 1.5]} frameloop={visivel ? "always" : "never"} camera={{ position: [0, 17, 92], fov: 55, near: 0.1, far: 500 }}>
+        <Canvas flat shadows="percentage" gl={{ antialias: false }} dpr={[1, 1.5]} frameloop={visivel ? "always" : "never"} camera={{ position: [0, 17, 92], fov: 55, near: 0.1, far: 500 }}>
           <Suspense fallback={null}>
             <Cena api={api} secao={secao} cartao={cartao} fade={fade} estado={estado} onEstado={setEstado} fontes={fontes} paredes={paredes} onQuadros={onQuadros}
               jogo={jogo} centro={centro} onJogoPronto={jogoPronto} onFoto={() => perto >= 0 && usar((a) => a.abrir(i, perto))} onEsc={() => (foto >= 0 ? abrir(-1) : sairDoJogo())} />

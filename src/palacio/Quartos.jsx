@@ -1,7 +1,7 @@
 // O que o site põe dentro do modelo: fotos, nomes nas portas, luz de cada quarto, o que se mexe, e os bonecos, a lâmpada e os logos do quarto 5.
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { RoundedBox, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { P as PASTA } from "../dados/projetos.js";
@@ -34,6 +34,9 @@ const carregar = (src, lado, gl, vale) => (fila = fila.then(async () => {
 }));
 const medir = (f) => new Promise((ok) => { const i = new Image(); i.onload = () => ok({ ...f, prop: i.naturalWidth / i.naturalHeight }); i.onerror = () => ok(null); i.src = PASTA + f.src; });
 
+// alfa 0 na imagem da cena: Efeitos.jsx deixa a foto e os nomes com a cor original
+const semEfeito = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", "#include <opaque_fragment>\ngl_FragColor.a = 0.0;"); };
+
 // cursor de clique e realce enquanto o mouse está em cima
 function useRealce(ativa) {
   const [sobre, setSobre] = useState(false);
@@ -62,8 +65,8 @@ function Quadro({ q, ativa, aberta, onAbrir }) {
   useEffect(() => () => { atual.current?.dispose(); atual.current = null; }, []);
   return (
     <group position={polar(q.raio, q.ang, q.y)} rotation-y={-q.ang} {...mouse} onClick={(e) => { e.stopPropagation(); if (ativa && e.delta < 8) onAbrir(); }}>
-      <mesh><boxGeometry args={[q.w + 2 * MOLDURA, q.h + 2 * MOLDURA, 0.08]} /><meshStandardMaterial color={realce ? "#d9fd19" : "#141414"} roughness={0.6} /></mesh>
-      {tex && <mesh position-z={0.05}><planeGeometry args={[q.w, q.h]} /><meshBasicMaterial map={tex} toneMapped={false} fog={false} /></mesh>}
+      <RoundedBox args={[q.w + 2 * MOLDURA, q.h + 2 * MOLDURA, 0.08]} radius={0.025} smoothness={3} castShadow receiveShadow><meshStandardMaterial color={realce ? "#d9fd19" : "#1b1a19"} roughness={0.32} metalness={0.4} /></RoundedBox>
+      {tex && <mesh position-z={0.05}><planeGeometry args={[q.w, q.h]} /><meshBasicMaterial map={tex} toneMapped={false} fog={false} onBeforeCompile={semEfeito} /></mesh>}
     </group>
   );
 }
@@ -115,18 +118,14 @@ export function Porta({ p, i, pontos, fontes, ativa, comPlacas, api }) {
         <meshBasicMaterial color="#d9fd19" transparent opacity={0.35} visible={realce} depthWrite={false} toneMapped={false} />
       </mesh>
       {/* encostado na parede curva: virado para a câmera, as pontas entravam nela */}
-      <mesh position={polar(9.83, a, 5.7)} rotation-y={-a}><planeGeometry args={[3.4, 0.64]} /><meshBasicMaterial map={nome} toneMapped={false} fog={false} /></mesh>
-      {comPlacas && placas.map(({ s, pos, giro }) => <mesh key={s} position={pos} rotation-y={giro}><planeGeometry args={[2.6, 0.49]} /><meshBasicMaterial map={nome} toneMapped={false} fog={false} /></mesh>)}
+      <mesh position={polar(9.83, a, 5.7)} rotation-y={-a}><planeGeometry args={[3.4, 0.64]} /><meshBasicMaterial map={nome} toneMapped={false} fog={false} onBeforeCompile={semEfeito} /></mesh>
+      {comPlacas && placas.map(({ s, pos, giro }) => <mesh key={s} position={pos} rotation-y={giro}><planeGeometry args={[2.6, 0.49]} /><meshBasicMaterial map={nome} toneMapped={false} fog={false} onBeforeCompile={semEfeito} /></mesh>)}
     </>
   );
 }
 
-// ---------- luz e movimento ----------
-// luz de destaque (uma só, muda de cor e lugar) e luz geral de cada quarto; o último é o salão
-const TEMAS = [["#ffe2a0", 70, 1.9, "#fdf6dc"], ["#8f7bff", 110, 1.25, "#c9ccff"], ["#ffe6dc", 45, 1.95, "#fff3f0"], ["#ff9a3c", 150, 1.15, "#ffdcb4"], ["#ffffff", 30, 1.9, "#ffffff"], ["#fff2e0", 0, 1.9, "#fff2e0"]]
-  .map(([cor, forca, geral, ceu]) => ({ cor: new THREE.Color(cor), forca, geral, ceu: new THREE.Color(ceu) }));
-export function Tema({ cena, pontos, atual }) {
-  const luz = useRef(null), geral = useRef(null);
+// ---------- movimento ----------
+export function Tema({ cena, atual, luzes }) {
   const o = useMemo(() => {
     const n = (nome) => cena.getObjectByName(nome);
     const r = { bichos: ["bicho_vaca", "bicho_porco", "bicho_galinha"].map(n), barras: [1, 2, 3, 4, 5].map((k) => n("barra_" + k)), planetas: [n("planeta_1"), n("planeta_2")], cadeira: n("cadeira_1"), chamas: [n("chama_1"), n("chama_2")] };
@@ -134,17 +133,14 @@ export function Tema({ cena, pontos, atual }) {
     r.moveis = [r.bichos, [...r.barras, ...r.planetas], [r.cadeira], r.chamas, []];
     r.bichos.forEach((b) => b.rotation.reorder("YXZ"));
     r.giro0 = r.cadeira.rotation.y;
-    r.lugares = [0, 1, 2, 3, 4].map((i) => polar(20.5, angulo(pontos[`obra_${i + 1}`]), 5.2));
     return r;
-  }, [cena, pontos]);
+  }, [cena]);
   // menos chamadas de desenho: o que se mexe só aparece no quarto e nos vizinhos
   useEffect(() => { o.moveis.forEach((l, n) => l.forEach((x) => { x.visible = atual >= 0 && Math.abs(n - atual) < 2; })); }, [o, atual]);
   useFrame(({ clock, camera }, dt) => {
-    for (let n = 0; n < 5; n++) o.quartos[n].visible = n === 2 || camera.position.z < 22; // de fora, pela entrada, só se vê o do meio
-    const i = atual, T = TEMAS[i < 0 ? 5 : i], k = 1 - Math.exp(-dt * 4), t = clock.elapsedTime;
-    if (i >= 0) luz.current.position.lerp(o.lugares[i], k);
-    luz.current.color.lerp(T.cor, k); luz.current.intensity += (T.forca - luz.current.intensity) * k;
-    geral.current.color.lerp(T.ceu, k); geral.current.intensity += (T.geral - geral.current.intensity) * k;
+    const tudo = luzes.current?.sol.shadow.needsUpdate; // a sombra do sol é desenhada uma vez, com o palácio inteiro
+    for (let n = 0; n < 5; n++) o.quartos[n].visible = tudo || n === 2 || camera.position.z < 22; // de fora, pela entrada, só se vê o do meio
+    const i = atual, t = clock.elapsedTime;
     if (reduz) return;
     if (i === 0) for (let n = 0; n < 3; n++) o.bichos[n].rotation.z = Math.sin(t * (1.6 + n * 0.5) + n) * 0.09;
     else if (i === 1) {
@@ -153,12 +149,7 @@ export function Tema({ cena, pontos, atual }) {
     } else if (i === 2) o.cadeira.rotation.y = o.giro0 + Math.sin(t * 0.5) * 1.1;
     else if (i === 3) for (let n = 0; n < 2; n++) { const f = Math.sin(t * 11 + n * 2) * 0.09 + Math.sin(t * 17.3 + n) * 0.07; o.chamas[n].scale.set(1 - f * 0.5, 1 + f, 1 - f * 0.5); }
   });
-  return (
-    <>
-      <hemisphereLight ref={geral} args={["#fff2e0", "#857a6e", 1.9]} />
-      <pointLight ref={luz} position={[0, 5, 0]} intensity={0} decay={2} distance={15} />
-    </>
-  );
+  return null;
 }
 
 // ---------- quarto 5 ----------
@@ -180,7 +171,7 @@ function Logos({ eixo, atual }) {
     const t = clock.elapsedTime;
     grupo.current.children.forEach((m, n) => { m.position.y = itens[n].y + Math.sin(t * 0.9 + n * 1.7) * 0.12; m.rotation.y = itens[n].giro + Math.sin(t * 0.6 + n) * 0.5; });
   });
-  return <group ref={grupo}>{itens.map((it) => <mesh key={it.slug} geometry={it.geo} position={it.pos} rotation-y={it.giro} scale={[0.036, -0.036, 0.036]}><meshStandardMaterial color={it.cor} roughness={0.4} side={THREE.DoubleSide} /></mesh>)}</group>;
+  return <group ref={grupo}>{itens.map((it) => <mesh castShadow key={it.slug} geometry={it.geo} position={it.pos} rotation-y={it.giro} scale={[0.036, -0.036, 0.036]}><meshStandardMaterial color={it.cor} roughness={0.25} metalness={0.35} side={THREE.DoubleSide} /></mesh>)}</group>;
 }
 function Lampada({ pos }) {
   const { nodes } = useGLTF("./modelos/lampada.glb");
@@ -188,17 +179,19 @@ function Lampada({ pos }) {
   return (
     <group position={[pos.x, pos.y - 0.3, pos.z]} scale={5}>
       <mesh geometry={nodes.soquete.geometry} material={nodes.soquete.material} />
-      <mesh position-y={-0.09} scale={[1, 1.25, 1]}><sphereGeometry args={[0.048, 20, 14]} /><meshBasicMaterial color="#ffedb0" toneMapped={false} /></mesh>
+      <mesh position-y={-0.09} scale={[1, 1.25, 1]}><sphereGeometry args={[0.048, 20, 14]} /><meshBasicMaterial color={[5, 4.2, 2.4]} toneMapped={false} /></mesh>
     </group>
   );
 }
+const projeta = (o) => { o.traverse((x) => { if (x.isMesh) x.castShadow = x.receiveShadow = true; }); return o; };
 function Funko({ pos, giro }) {
   const { scene } = useGLTF("./modelos/funko-davi.glb");
+  useMemo(() => projeta(scene), [scene]);
   return <primitive object={scene} position={pos} rotation-y={giro} scale={0.2} />;
 }
 function LegoParado({ pos, giro }) {
   const lego = useLego();
-  return <group position={pos} rotation-y={giro} scale={0.21}>{lego.partes.map((x, k) => <mesh key={k} geometry={x.geo} material={lego.material} position={x.p} />)}</group>;
+  return <group position={pos} rotation-y={giro} scale={0.21}>{lego.partes.map((x, k) => <mesh castShadow receiveShadow key={k} geometry={x.geo} material={lego.material} position={x.p} />)}</group>;
 }
 export function Enfeites({ pontos, perto, atual, noJogo }) { // no jogo, o Lego desce do pedestal para andar
   const eixo = angulo(pontos.obra_5), [entrou, setEntrou] = useState(false);
