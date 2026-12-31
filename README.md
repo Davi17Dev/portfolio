@@ -3,7 +3,7 @@
 Portfólio pessoal de um dev full stack (Web, IoT e 3D). É um site de uma página contado pelo scroll:
 cada rolagem avança uma cena, e o personagem é o próprio Davi, modelado, pintado e animado em 3D.
 
-**No ar:** https://portfolio-nine-teal-99nlh7904q.vercel.app
+**No ar:** https://davi-santos-portfolio.vercel.app
 
 ## Projetos
 

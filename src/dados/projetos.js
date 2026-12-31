@@ -39,6 +39,6 @@ export const PROJETOS = [
     texto: "Já fui de Lego, de desenho e de Funko Pop até chegar aqui. Modelos feitos no Blender, com o scroll contando a história.",
     feito: ["React", "Three.js", "GSAP", "Blender"],
     telas: [{ src: "portfolio-1.webp", alt: "O Davi em Lego" }, { src: "portfolio-3.webp", alt: "O Davi em desenho 2D" }, { src: "portfolio-4.webp", alt: "O Davi em Funko Pop" }],
-    links: [["Ver na web", "https://portfolio-nine-teal-99nlh7904q.vercel.app"]],
+    links: [["Ver na web", "https://davi-santos-portfolio.vercel.app"]],
   },
 ];
